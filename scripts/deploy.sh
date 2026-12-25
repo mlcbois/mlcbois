@@ -97,11 +97,13 @@ etape "Build sur le serveur (quelques minutes)"
 set +e
 ssh -o ConnectTimeout=20 -o LogLevel=ERROR -o ServerAliveInterval=30 "$SSH_HOST" \
   bash -s -- "$COMMIT" "$NEED_NPM" "$NEED_PRISMA" <<'DISTANT'
-set -u
 COMMIT="$1"; NEED_NPM="$2"; NEED_PRISMA="$3"
 APP="$HOME/mlcbois"; ST="$HOME/deploy-staging"
 BK="$HOME/deploy-backups/$(date +%Y%m%d-%H%M%S)"
-source "$HOME/nodevenv/mlcbois/22/bin/activate"
+# Le script d'activation de cPanel lit des variables non définies : il doit
+# être chargé avant d'activer set -u.
+source "$HOME/nodevenv/mlcbois/22/bin/activate" || exit 1
+set -u
 cd "$APP" || exit 1
 mkdir -p "$BK"
 
