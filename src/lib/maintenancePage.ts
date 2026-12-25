@@ -86,7 +86,7 @@ export const PAGE_MAINTENANCE = `<!doctype html>
     <p>Merci de votre patience.</p>
     <p class="contact">
       Une question ? Écrivez-nous à
-      <a href="mailto:contact@mlc-bois.fr">contact@mlc-bois.fr</a>
+      <a href="mailto:contact@mlc-bois.com">contact@mlc-bois.com</a>
     </p>
   </main>
 </body>

@@ -50,7 +50,7 @@ export const SHOP_PHONE = "+33 7 48 41 44 71";
  * pointer vers le domaine vérifié dans Merchant Center.
  */
 export function siteUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlc-bois.fr";
+  const raw = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlc-bois.com";
   return raw.replace(/\/+$/, "");
 }
 

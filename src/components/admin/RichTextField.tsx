@@ -62,7 +62,7 @@ export function RichTextField({
 
     if (mark === "link") {
       const href = window.prompt(
-        "Adresse du lien\n\nExemples : /cgv, https://exemple.fr, mailto:contact@mlc-bois.fr",
+        "Adresse du lien\n\nExemples : /cgv, https://exemple.fr, mailto:contact@mlc-bois.com",
         "https://",
       );
       if (href === null) return;

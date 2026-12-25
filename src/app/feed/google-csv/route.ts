@@ -10,7 +10,7 @@ import { filterForFeed, getMerchantSelection } from "@/server/merchantSelection"
 // les valeurs répétées (product_highlight) contiennent souvent des virgules.
 //
 // À déclarer dans Merchant Center comme source de données planifiée :
-//   https://mlc-bois.fr/feed/google-csv
+//   https://mlc-bois.com/feed/google-csv
 
 export const dynamic = "force-dynamic";
 

@@ -12,7 +12,7 @@
  *
  * Exemple de tâche planifiée (Coolify, cron système) :
  *   * * * * * curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" \
- *       https://mlc-bois.fr/api/cron/campaigns > /dev/null
+ *       https://mlc-bois.com/api/cron/campaigns > /dev/null
  */
 
 import { createHash, timingSafeEqual } from "node:crypto";

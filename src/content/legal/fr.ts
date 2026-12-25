@@ -38,7 +38,7 @@ export const COMPANY = {
   street: "27 Grande Rue",
   city: "21700 Villebichot",
   country: "France",
-  email: "contact@mlc-bois.fr",
+  email: "contact@mlc-bois.com",
   phone: "+33 7 48 41 44 71",
   /** Président — directeur de la publication au sens de la LCEN. */
   managingDirector: "Clément Mauroy",
@@ -52,17 +52,12 @@ export const COMPANY = {
   capital: "30 000 €",
   /** Numéro de TVA intracommunautaire. */
   vatId: "FR71990527871",
-  domain: "www.mlc-bois.fr",
+  domain: "www.mlc-bois.com",
   /**
-   * Hébergeur réel, à nommer au titre de l'article 6 III 1° de la LCEN —
-   * raison sociale et siège vérifiés le 25/08/2026 sur les conditions
-   * générales officielles de Hostinger (hostinger.com/legal/universal-terms-
-   * of-service-agreement) : Hostinger International Limited y est
-   * l'entité contractante par défaut, la France ne figurant pas parmi les
-   * pays rattachés à l'une des entités locales listées (Royaume-Uni,
-   * Indonésie, Singapour, Luxembourg).
+   * Hébergeur réel, à nommer au titre de l'article 6 III 1° de la LCEN.
+   * Siège et SIRET relevés sur o2switch.fr.
    */
-  host: "Hostinger International Limited, 61 Lordou Vironos str., 6023 Larnaca, Chypre",
+  host: "o2switch, Chemin des Pardiaux, 63000 Clermont-Ferrand, France (SIRET 510 909 807 00032)",
 } as const;
 
 /** Adresse de retour (identique au siège dans ce modèle). */
@@ -227,7 +222,7 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Délégué à la protection des données",
-        body: "Pour toute question relative à vos données, écrivez à confidentialite@mlc-bois.fr ou par courrier au siège avec la mention « Protection des données ». La désignation d'un délégué à la protection des données n'est pas obligatoire pour une activité de cette taille ; cette adresse reste le point de contact unique.",
+        body: "Pour toute question relative à vos données, écrivez à confidentialite@mlc-bois.com ou par courrier au siège avec la mention « Protection des données ». La désignation d'un délégué à la protection des données n'est pas obligatoire pour une activité de cette taille ; cette adresse reste le point de contact unique.",
       },
       {
         heading: "Données traitées lors d'une commande",
@@ -658,7 +653,7 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Protection des données",
-        body: "Les demandes d'accès, de rectification ou d'effacement de vos données se font à confidentialite@mlc-bois.fr ou par courrier au siège avec la mention « Protection des données ». Nous répondons dans le délai d'un mois prévu par le RGPD.",
+        body: "Les demandes d'accès, de rectification ou d'effacement de vos données se font à confidentialite@mlc-bois.com ou par courrier au siège avec la mention « Protection des données ». Nous répondons dans le délai d'un mois prévu par le RGPD.",
       },
       {
         heading: "Presse et partenariats",

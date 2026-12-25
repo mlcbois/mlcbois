@@ -395,9 +395,9 @@
       "pendingTitle": "Commande enregistrée, paiement à confirmer",
       "pendingText": "Votre commande est bien enregistrée, mais nous n'avons pas encore reçu la confirmation du paiement. Elle sera préparée dès que le règlement sera confirmé.",
       "interruptedTitle": "Paiement interrompu",
-      "interruptedText": "Votre commande est enregistrée, mais le paiement n'a pas été finalisé : rien n'a été débité. Contactez-nous à contact@mlc-bois.fr avec votre numéro de commande pour la régler.",
+      "interruptedText": "Votre commande est enregistrée, mais le paiement n'a pas été finalisé : rien n'a été débité. Contactez-nous à contact@mlc-bois.com avec votre numéro de commande pour la régler.",
       "failedTitle": "Le paiement n'a pas abouti",
-      "failedText": "Votre commande est enregistrée, mais le paiement a été refusé et rien n'a été débité. Contactez-nous à contact@mlc-bois.fr avec votre numéro de commande pour choisir un autre moyen de règlement."
+      "failedText": "Votre commande est enregistrée, mais le paiement a été refusé et rien n'a été débité. Contactez-nous à contact@mlc-bois.com avec votre numéro de commande pour choisir un autre moyen de règlement."
     }
   },
   "wishlist": {

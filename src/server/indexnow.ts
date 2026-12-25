@@ -19,12 +19,12 @@ const INDEXNOW_KEY = "47dbeda5f4c0ae50f269d9e92365da85";
 const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 
 function siteHost(): string {
-  const url = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlc-bois.fr";
+  const url = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlc-bois.com";
   return new URL(url).host;
 }
 
 function keyLocation(): string {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlc-bois.fr").replace(/\/$/, "");
+  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlc-bois.com").replace(/\/$/, "");
   return `${base}/${INDEXNOW_KEY}.txt`;
 }
 
@@ -33,7 +33,7 @@ function keyLocation(): string {
  * langues sous leur préfixe (`/en/...`).
  */
 export function localizedUrls(path: string): string[] {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlc-bois.fr").replace(/\/$/, "");
+  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlc-bois.com").replace(/\/$/, "");
   return routing.locales.map((locale) => {
     const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
     return `${base}${prefix}${path}`;

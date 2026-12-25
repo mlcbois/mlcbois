@@ -180,7 +180,7 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Data protection contact",
-        body: "For any question about your data, write to confidentialite@mlc-bois.fr or by post to the registered office marked “Data protection”. Appointing a data protection officer is not mandatory for a business of this size; this address remains the single point of contact.",
+        body: "For any question about your data, write to confidentialite@mlc-bois.com or by post to the registered office marked “Data protection”. Appointing a data protection officer is not mandatory for a business of this size; this address remains the single point of contact.",
       },
       {
         heading: "Data processed when you order",
@@ -611,7 +611,7 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Data protection",
-        body: "Requests to access, rectify or erase your data go to confidentialite@mlc-bois.fr or by post to the registered office marked “Data protection”. We reply within the one-month period laid down by the GDPR.",
+        body: "Requests to access, rectify or erase your data go to confidentialite@mlc-bois.com or by post to the registered office marked “Data protection”. We reply within the one-month period laid down by the GDPR.",
       },
       {
         heading: "Press and partnerships",

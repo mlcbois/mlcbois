@@ -299,7 +299,7 @@ export function CategoryForm({ mode, groups, initialData }: CategoryFormProps) {
         </button>
       </form>
 
-      <PreviewPanel url={`mlc-bois.fr/${group || "univers"}/${slug || "categorie"}`}>
+      <PreviewPanel url={`mlc-bois.com/${group || "univers"}/${slug || "categorie"}`}>
         <CategoryPreview
           groupSlug={group}
           groupLabel={groupLabel}

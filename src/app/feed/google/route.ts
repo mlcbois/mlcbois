@@ -13,7 +13,7 @@ import { filterForFeed, getMerchantSelection } from "@/server/merchantSelection"
 // officielle. Seuls les produits actifs y figurent.
 //
 // À déclarer dans Merchant Center comme source de données planifiée :
-//   https://mlc-bois.fr/feed/google
+//   https://mlc-bois.com/feed/google
 
 export const dynamic = "force-dynamic";
 

@@ -16,7 +16,7 @@ import { describe, it } from "node:test";
 import type { OrderRecord } from "@/server/orders";
 import { buildOrderConfirmationEmail, buildOrderNotificationEmail } from "./order";
 
-const SITE = "https://mlc-bois.fr";
+const SITE = "https://mlc-bois.com";
 process.env.NEXT_PUBLIC_SITE_URL = SITE;
 
 function order(overrides: Partial<OrderRecord> = {}): OrderRecord {

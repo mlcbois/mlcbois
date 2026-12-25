@@ -95,9 +95,9 @@ describe("parseRichText — liens", () => {
   });
 
   it("accepte https, mailto et tel", () => {
-    assert.ok(isSafeHref("https://mlc-bois.fr"));
+    assert.ok(isSafeHref("https://mlc-bois.com"));
     assert.ok(isSafeHref("http://example.org/pfad"));
-    assert.ok(isSafeHref("mailto:contact@mlc-bois.fr"));
+    assert.ok(isSafeHref("mailto:contact@mlc-bois.com"));
     assert.ok(isSafeHref("tel:+4930123456"));
   });
 

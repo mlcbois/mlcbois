@@ -4,7 +4,7 @@
  * Variables d'environnement :
  *   SMTP_HOST       serveur d'envoi, ex. "smtp.hostinger.com"
  *   SMTP_PORT       465 (SSL implicite) ou 587 (STARTTLS)
- *   SMTP_USER       adresse complète du compte, ex. "contact@mlc-bois.fr"
+ *   SMTP_USER       adresse complète du compte, ex. "contact@mlc-bois.com"
  *   SMTP_PASSWORD   mot de passe de cette boîte
  *   MAIL_FROM       adresse expéditrice (défaut : SMTP_USER)
  *   MAIL_FROM_NAME  nom affiché (facultatif, défaut « MLC Bois »)
