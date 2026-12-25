@@ -84,7 +84,7 @@ Renseigné depuis le registre (relevé du 30/07/2026) :
 | --- | --- | --- |
 | `capital` | à compléter | Statuts / Kbis |
 | `managingDirector` | Prénom Nom (à compléter) | Président, Kbis |
-| `phone` | 01 23 45 67 89 (fictif) | Ligne réellement décrochée |
+| `phone` | +33 7 48 41 44 71 | Ligne réellement décrochée |
 | `email` | contact@mlc-bois.fr | Boîte réellement relevée |
 | `host` | Hostinger International Limited (25/08/2026, vérifié) | Hébergeur réel — mention obligatoire (art. 6 III 1° LCEN) |
 

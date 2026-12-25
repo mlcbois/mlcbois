@@ -43,7 +43,7 @@ export const MERCHANT_VAT_RATE = 0.1;
 // Doivent rester alignés sur COMPANY (src/content/legal/fr.ts), qui fait
 // autorité pour les mentions légales et la facture PDF.
 export const SHOP_NAME = "MLC Bois";
-export const SHOP_PHONE = "+33 6 35 01 35 57";
+export const SHOP_PHONE = "+33 7 48 41 44 71";
 
 /**
  * URL publique de la boutique. Toutes les URL du flux doivent être absolues et

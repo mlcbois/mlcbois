@@ -5,7 +5,7 @@ import { COMPANY } from "@/content/legal";
  *
  * Le numéro par défaut est celui de la société (COMPANY.phone) ; il peut être
  * remplacé par une ligne WhatsApp dédiée via NEXT_PUBLIC_WHATSAPP_NUMBER
- * (chiffres uniquement, au format international, ex. « 33635013557 »).
+ * (chiffres uniquement, au format international, ex. « 33748414471 »).
  * Smartsupp occupant le coin bas-droite, WhatsApp prend le coin opposé.
  */
 const WHATSAPP_NUMBER =

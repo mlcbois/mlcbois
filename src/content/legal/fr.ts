@@ -39,7 +39,7 @@ export const COMPANY = {
   city: "21700 Villebichot",
   country: "France",
   email: "contact@mlc-bois.fr",
-  phone: "+33 6 35 01 35 57",
+  phone: "+33 7 48 41 44 71",
   /** Président — directeur de la publication au sens de la LCEN. */
   managingDirector: "Clément Mauroy",
   /** Immatriculation au registre du commerce et des sociétés. */

@@ -95,7 +95,7 @@ const TRADUCTIONS: Readonly<Record<LegalSlug, Traduction>> = {
         heading: "Contact us",
         body: "You can reach us directly through the channels below. Our customer service is available Monday to Friday from 8am to 5pm and Saturday from 9am to 1pm.",
         list: [
-          "Phone: +33 6 35 01 35 57 (standard rate)",
+          "Phone: +33 7 48 41 44 71 (standard rate)",
           "Email: contact@mlc-bois.fr",
           "Contact form: www.mlc-bois.fr/en/contact",
         ],
@@ -222,7 +222,7 @@ const TRADUCTIONS: Readonly<Record<LegalSlug, Traduction>> = {
           "21700 Villebichot",
           "France",
           "Email: contact@mlc-bois.fr",
-          "Phone: +33 6 35 01 35 57",
+          "Phone: +33 7 48 41 44 71",
         ],
       },
       {
@@ -335,7 +335,7 @@ const TRADUCTIONS: Readonly<Record<LegalSlug, Traduction>> = {
         heading: "How to exercise this right",
         body:
           "To exercise the right of withdrawal, you must inform us of your decision by an unambiguous statement — a letter sent by post or an email. You may use the model form below, though you are not obliged to.\n\n" +
-          "Send your notification to:\n\nMLC BOIS\n27 Grande Rue\n21700 Villebichot\nFrance\nEmail: contact@mlc-bois.fr\nPhone: +33 6 35 01 35 57\n\n" +
+          "Send your notification to:\n\nMLC BOIS\n27 Grande Rue\n21700 Villebichot\nFrance\nEmail: contact@mlc-bois.fr\nPhone: +33 7 48 41 44 71\n\n" +
           "To meet the withdrawal deadline, it is enough that your notification is sent before the fourteen-day period has expired.",
       },
       {
@@ -614,7 +614,7 @@ const TRADUCTIONS: Readonly<Record<LegalSlug, Traduction>> = {
         heading: "Customer service",
         body: "For any question about an order, a lead time or a product, you can reach us Monday to Friday from 8am to 5pm and Saturday from 9am to 1pm.",
         list: [
-          "Phone: +33 6 35 01 35 57 (standard rate)",
+          "Phone: +33 7 48 41 44 71 (standard rate)",
           "Email: contact@mlc-bois.fr",
           "Form: www.mlc-bois.fr/en/contact",
         ],
