@@ -141,9 +141,16 @@ if [ "$NEED_PRISMA" = 1 ]; then
   { npx prisma generate && npx prisma migrate deploy; } > "$HOME/migrate.log" 2>&1 || { tail -20 "$HOME/migrate.log"; restaurer; }
 fi
 
+# Deux processus de build, l'application en ligne en plus, frôlent la limite de
+# mémoire du compte O2switch : un worker peut être tué (SIGABRT). On retente
+# alors une fois avec un seul processus, plus lent mais plus léger.
 echo "next build…"
 if ! NEXT_BUILD_CPUS=2 npx next build --webpack > "$HOME/build.log" 2>&1; then
-  tail -30 "$HOME/build.log"; restaurer
+  grep -v "Generating static" "$HOME/build.log" | tail -5
+  echo "Nouvel essai avec un seul processus…"
+  if ! NEXT_BUILD_CPUS=1 npx next build --webpack > "$HOME/build.log" 2>&1; then
+    grep -v "Generating static" "$HOME/build.log" | tail -30; restaurer
+  fi
 fi
 
 echo "$COMMIT" > .deployed-commit
