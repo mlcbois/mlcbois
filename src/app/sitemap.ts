@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getCategoryPages } from "@/server/store";
+import { listPublishedArticles } from "@/server/blog";
 import { routing } from "@/i18n/routing";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlc-bois.com";
@@ -65,9 +66,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
+  paths.push({ path: "/blog", priority: 0.6, changeFrequency: "weekly" });
+
   const now = new Date();
 
-  return paths.flatMap(({ path, priority, changeFrequency }) =>
+  const entries: MetadataRoute.Sitemap = paths.flatMap(({ path, priority, changeFrequency }) =>
     routing.locales.map((locale) => ({
       url: urlFor(path, locale),
       lastModified: now,
@@ -76,4 +79,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: { languages: alternatesFor(path) },
     })),
   );
+
+  // Articles : une entrée par langue où l'article existe réellement, avec sa
+  // vraie date de modification et des alternances limitées à ces langues.
+  const [frArticles, enArticles] = await Promise.all([
+    listPublishedArticles("fr"),
+    listPublishedArticles("en"),
+  ]);
+  for (const [locale, articles] of [
+    ["fr", frArticles],
+    ["en", enArticles],
+  ] as const) {
+    for (const article of articles) {
+      const path = `/blog/${article.slug}`;
+      entries.push({
+        url: urlFor(path, locale),
+        lastModified: article.updatedAt,
+        changeFrequency: "monthly",
+        priority: 0.6,
+        alternates: {
+          languages: Object.fromEntries(article.locales.map((code) => [code, urlFor(path, code)])),
+        },
+      });
+    }
+  }
+
+  return entries;
 }

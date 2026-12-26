@@ -8,6 +8,7 @@ import {
   CreditCard,
   FileText,
   LayoutDashboard,
+  Newspaper,
   Layers,
   Menu,
   Package,
@@ -90,6 +91,7 @@ export function AdminSidebar({
       title: "Système",
       entries: [
         { label: "Pages & mentions légales", href: "/admin/pages", icon: FileText },
+        { label: "Blog", href: "/admin/blog", icon: Newspaper },
         { label: "Scripts & balises", href: "/admin/scripts", icon: Code2 },
         { label: "Accès", href: "/admin/users", icon: Users },
       ],

@@ -594,6 +594,44 @@ model LegalContent {
   @@id([slug, locale])
 }
 
+// ---- Blog ----
+//
+// Articles rédigés depuis l'administration (/admin/blog), publiés sous /blog.
+// Le contenu reprend la structure des pages légales — chapeau puis sections
+// titre / texte / puces — pour être édité avec les mêmes outils et rendu avec
+// les mêmes composants : aucun HTML n'est stocké, aucun ne peut être injecté.
+//
+// Chaque langue est un JSON (titre, résumé, texte alternatif de l'image,
+// chapeau, sections). L'anglais est facultatif : sans lui, l'article n'existe
+// qu'en français et n'apparaît pas sous /en/blog.
+
+model BlogPost {
+  id   String @id @default(cuid())
+  // Adresse de l'article : /blog/<slug>. Identique dans les deux langues.
+  slug String @unique
+
+  // Un article naît brouillon : invisible sur la boutique tant qu'il n'est pas
+  // publié.
+  published   Boolean  @default(false)
+  // Date affichée sur l'article et utilisée pour le tri, du plus récent au plus
+  // ancien. Modifiable : un article repris d'ailleurs garde sa date d'origine.
+  publishedAt DateTime @default(now())
+
+  // Image de couverture : URL Cloudinary ou chemin interne. Vide = pas d'image.
+  coverImage String @default("")
+
+  fr String
+  en String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  // E-mail de l'administrateur qui a enregistré en dernier.
+  updatedBy String
+
+  // La boutique ne lit que les articles publiés, du plus récent au plus ancien.
+  @@index([published, publishedAt])
+}
+
 // ---- Campagnes marketing ----
 //
 // Une campagne fait deux choses à la fois : elle envoie un message et elle

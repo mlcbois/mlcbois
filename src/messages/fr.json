@@ -195,7 +195,8 @@
     "linkTerms": "CGV",
     "linkCookies": "Préférences cookies",
     "copyright": "© {year} MLC Bois.",
-    "oeffnung": "Du lundi au vendredi 8h–17h · Samedi 9h–13h"
+    "oeffnung": "Du lundi au vendredi 8h–17h · Samedi 9h–13h",
+    "linkBlog": "Blog"
   },
   "cookieConsent": {
     "title": "Préférences cookies",

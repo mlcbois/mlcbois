@@ -83,6 +83,15 @@ export async function Footer() {
                     </Link>
                   </li>
                 ))}
+                {/* Le blog n'est pas une page légale : son lien s'ajoute à la
+                    colonne « Entreprise » au lieu d'en dépendre. */}
+                {group.id === "company" && (
+                  <li>
+                    <Link href="/blog" className="hover:underline">
+                      {t("linkBlog")}
+                    </Link>
+                  </li>
+                )}
               </ul>
             </div>
           ))}

@@ -195,7 +195,8 @@
     "linkTerms": "Terms & conditions",
     "linkCookies": "Cookie settings",
     "copyright": "© {year} MLC Bois.",
-    "oeffnung": "Monday to Friday 8am–5pm · Saturday 9am–1pm"
+    "oeffnung": "Monday to Friday 8am–5pm · Saturday 9am–1pm",
+    "linkBlog": "Blog"
   },
   "cookieConsent": {
     "title": "Cookie settings",

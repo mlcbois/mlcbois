@@ -371,7 +371,7 @@ export function LegalPageForm({ slug, label, versions }: LegalPageFormProps) {
   );
 }
 
-function SectionCard({
+export function SectionCard({
   index,
   total,
   section,

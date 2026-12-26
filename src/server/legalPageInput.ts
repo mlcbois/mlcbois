@@ -49,7 +49,7 @@ function asString(value: unknown): string {
 }
 
 /** Nettoie les fins de ligne et les espaces en fin de ligne, sans toucher au reste. */
-function tidy(value: string): string {
+export function tidy(value: string): string {
   return value.replace(/\r\n?/g, "\n").replace(/[ \t]+$/gm, "").trim();
 }
 
@@ -83,7 +83,39 @@ export function normalizeLegalPage(raw: unknown, slug: LegalSlug): NormalizeResu
     return { ok: false, error: `Le chapeau dépasse ${LIMITS.intro} caractères.` };
   }
 
-  const rawSections = Array.isArray(input.sections) ? input.sections : [];
+  const sectionsResult = normalizeSections(input.sections);
+  if (!sectionsResult.ok) return sectionsResult;
+  const { sections } = sectionsResult;
+
+  if (sections.length === 0) {
+    return { ok: false, error: "La page doit contenir au moins une section." };
+  }
+
+  const updatedAt = asString(input.updatedAt).trim();
+  if (!isIsoDate(updatedAt)) {
+    return { ok: false, error: "La date de révision doit être au format AAAA-MM-JJ." };
+  }
+
+  return {
+    ok: true,
+    page: { slug, title, ...(intro ? { intro } : {}), sections, updatedAt },
+  };
+}
+
+/**
+ * Contrôle une liste de sections soumise (titre, texte, puces).
+ *
+ * Partagé par les pages légales et les articles du blog : les deux s'éditent
+ * avec le même composant et s'affichent avec le même rendu, ils obéissent donc
+ * aux mêmes règles. Une liste vide est acceptée ici ; c'est à l'appelant de
+ * dire s'il exige au moins une section.
+ */
+export function normalizeSections(
+  raw: unknown,
+):
+  | { readonly ok: true; readonly sections: LegalSection[] }
+  | { readonly ok: false; readonly error: string } {
+  const rawSections: unknown[] = Array.isArray(raw) ? raw : [];
   if (rawSections.length > LIMITS.sections) {
     return { ok: false, error: `Une page ne peut pas dépasser ${LIMITS.sections} sections.` };
   }
@@ -94,10 +126,11 @@ export function normalizeLegalPage(raw: unknown, slug: LegalSlug): NormalizeResu
     if (!rawSection || typeof rawSection !== "object") {
       return { ok: false, error: `Section ${position} illisible.` };
     }
+    const candidate = rawSection as Partial<Record<keyof LegalSectionInput, unknown>>;
 
-    const heading = tidy(asString(rawSection.heading));
-    const body = tidy(asString(rawSection.body));
-    const list = (Array.isArray(rawSection.list) ? rawSection.list : [])
+    const heading = tidy(asString(candidate.heading));
+    const body = tidy(asString(candidate.body));
+    const list = (Array.isArray(candidate.list) ? (candidate.list as unknown[]) : [])
       .map((item) => tidy(asString(item)))
       .filter(Boolean);
 
@@ -130,19 +163,7 @@ export function normalizeLegalPage(raw: unknown, slug: LegalSlug): NormalizeResu
     sections.push(list.length > 0 ? { heading, body, list } : { heading, body });
   }
 
-  if (sections.length === 0) {
-    return { ok: false, error: "La page doit contenir au moins une section." };
-  }
-
-  const updatedAt = asString(input.updatedAt).trim();
-  if (!isIsoDate(updatedAt)) {
-    return { ok: false, error: "La date de révision doit être au format AAAA-MM-JJ." };
-  }
-
-  return {
-    ok: true,
-    page: { slug, title, ...(intro ? { intro } : {}), sections, updatedAt },
-  };
+  return { ok: true, sections };
 }
 
 /** Convertit une page en valeurs de formulaire, listes comprises. */
