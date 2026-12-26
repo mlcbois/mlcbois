@@ -16,19 +16,11 @@ import type { LegalPageMap } from "./types";
 import { COMPANY } from "./fr";
 
 /** Date of the last editorial revision of the English corpus. */
-const UPDATED_AT = "2026-07-30";
+const UPDATED_AT = "2026-12-26";
 
 /** Return address (same as the registered office in this template). */
 const RETURN_ADDRESS = `${COMPANY.name}, returns department, ${COMPANY.street}, ${COMPANY.city}, ${COMPANY.country}`;
 
-/** Notice placed at the top of every legal page. */
-const DISCLAIMER =
-  "Notice: this text is a carefully drafted template for the MLC Bois online shop. The company identity, address, registration and VAT number are those on the public register. Still to be filled in before publication: share capital, the president's name, the phone number, the insurer and the consumer ombudsman. Have the text reviewed by a lawyer afterwards — only then is it fit for use. This English version is a translation for information; the French text is the binding one.";
-
-/** Builds the lead paragraph: notice followed by the introduction. */
-function intro(lead: string): string {
-  return `${DISCLAIMER}\n\n${lead}`;
-}
 
 export const enLegalPages: LegalPageMap = {
   /* ------------------------------------------------------------------ */
@@ -37,9 +29,8 @@ export const enLegalPages: LegalPageMap = {
   "mentions-legales": {
     slug: "mentions-legales",
     title: "Legal notice",
-    intro: intro(
-      "Publisher information required by article 6 III of French law no. 2004-575 of 21 June 2004 on confidence in the digital economy (LCEN) and by article R123-237 of the French Commercial Code.",
-    ),
+    intro:
+      "This page sets out the legal information about the publisher and the host of www.mlc-bois.com: company identity, registration, contact details and publication director. It is published in accordance with article 6 III of French law no. 2004-575 of 21 June 2004 on confidence in the digital economy (LCEN) and article R123-237 of the French Commercial Code. This English version is provided for information only; in the event of any discrepancy, the French version prevails.",
     updatedAt: UPDATED_AT,
     sections: [
       {
@@ -68,7 +59,7 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Company registration",
-        body: `Registration with the trade and companies register: ${COMPANY.register}.\n\nSIREN number: ${COMPANY.siren}\nSIRET number (registered office): ${COMPANY.siret}\n\nBusiness activity code (APE/NAF): 4673A (wholesale of wood and construction materials) — to be confirmed against the declared activity.`,
+        body: `Registration with the trade and companies register: ${COMPANY.register}.\n\nSIREN number: ${COMPANY.siren}\nSIRET number (registered office): ${COMPANY.siret}\n\nBusiness activity code (APE/NAF): 4673A (wholesale of wood and construction materials).`,
       },
       {
         heading: "VAT number",
@@ -99,9 +90,8 @@ export const enLegalPages: LegalPageMap = {
   cgv: {
     slug: "cgv",
     title: "Terms and conditions of sale",
-    intro: intro(
-      "These terms govern sales concluded on the MLC Bois online shop. They form the single framework of the commercial relationship within the meaning of article L441-1 of the French Commercial Code.",
-    ),
+    intro:
+      "These general terms and conditions of sale apply to every order placed on the MLC Bois online shop. They set out each party's rights and obligations at every stage: ordering, prices, payment, delivery, withdrawal, guarantees and complaints. Please read them carefully: you must accept them to confirm your order. They form the single framework of the commercial relationship within the meaning of article L441-1 of the French Commercial Code. This English version is provided for information only; in the event of any discrepancy, the French version prevails.",
     updatedAt: UPDATED_AT,
     sections: [
       {
@@ -161,9 +151,8 @@ export const enLegalPages: LegalPageMap = {
   confidentialite: {
     slug: "confidentialite",
     title: "Privacy policy",
-    intro: intro(
-      "Information on the processing of your personal data within the meaning of articles 13 and 14 of Regulation (EU) 2016/679 (GDPR) and of French law no. 78-17 of 6 January 1978 as amended.",
-    ),
+    intro:
+      "This privacy policy explains what personal data we collect when you browse the site or place an order, why we use it, who we share it with, how long we keep it and how to exercise your rights. It is drawn up in accordance with articles 13 and 14 of Regulation (EU) 2016/679 (GDPR) and French law no. 78-17 of 6 January 1978 as amended. This English version is provided for information only; in the event of any discrepancy, the French version prevails.",
     updatedAt: UPDATED_AT,
     sections: [
       {
@@ -270,9 +259,8 @@ export const enLegalPages: LegalPageMap = {
   retractation: {
     slug: "retractation",
     title: "Right of withdrawal",
-    intro: intro(
-      "Pre-contractual information on the right of withdrawal, in line with articles L221-18 to L221-28 of the French Consumer Code and the model form annexed to article R221-1.",
-    ),
+    intro:
+      "When you buy at a distance as a consumer, you have fourteen days to change your mind about your purchase, without giving any reason. This page explains how to exercise this right and what happens next, in accordance with articles L221-18 to L221-28 of the French Consumer Code, and reproduces the model withdrawal form annexed to article R221-1. This English version is provided for information only; in the event of any discrepancy, the French version prevails.",
     updatedAt: UPDATED_AT,
     sections: [
       {
@@ -324,19 +312,13 @@ export const enLegalPages: LegalPageMap = {
   livraison: {
     slug: "livraison",
     title: "Delivery",
-    intro: intro(
-      "Areas served, lead times, rates and unloading conditions. This information forms part of the pre-contractual information required by article L221-5 of the French Consumer Code.",
-    ),
+    intro:
+      "This page describes our delivery area, lead times, rates and unloading conditions. You choose the delivery method when ordering, and its final cost is always shown before payment. This information forms part of the pre-contractual information required by article L221-5 of the French Consumer Code. This English version is provided for information only; in the event of any discrepancy, the French version prevails.",
     updatedAt: UPDATED_AT,
     sections: [
       {
         heading: "Delivery area",
-        body: "We deliver within France and to selected towns in Belgium.\n\nOur rounds within France are organised in three zones:",
-        list: [
-          "Zone A — Paris and inner suburbs (75, 92, 93, 94): delivery within 48 hours",
-          "Zone B — outer Île-de-France, Oise and Eure-et-Loir (77, 78, 91, 95, 60, 28): delivery within 3 to 5 working days",
-          "Zone C — rest of France: shipped on a pallet by freight carrier, 5 to 8 working days",
-        ],
+        body: "We deliver within metropolitan France and to selected towns in Belgium.\n\nDepending on your address, we either deliver ourselves on our own trailer or hand the pallet to a partner freight carrier. The method used is confirmed to you after you order. If your address cannot be served, we tell you before any preparation and refund you in full.",
       },
       {
         heading: "Rates",
@@ -352,11 +334,11 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Booking a slot",
-        body: "For zones A and B we call the day before and give a two-hour window. You do not have to keep a whole day free.\n\nFor zone C the carrier makes contact directly, following its own procedures.",
+        body: "When we deliver ourselves, we call the day before to agree a two-hour window: you do not have to keep a whole day free.\n\nWhen delivery is entrusted to a carrier, the carrier contacts you directly, following its own procedures.",
       },
       {
         heading: "Unloading",
-        body: "Kerbside or driveway unloading is included in the price, provided a 7.5-tonne vehicle can access and manoeuvre. Tell us about any narrow access, low gate, enclosed courtyard or parking restriction when ordering: we will adapt the vehicle.\n\nIn zone C the pallet is left as close to the address as the carrier can manage, with no handling on our part.",
+        body: "Kerbside or driveway unloading is included in the price, provided a 7.5-tonne vehicle can access and manoeuvre. Tell us about any narrow access, low gate, enclosed courtyard or parking restriction when ordering: we will adapt the vehicle.\n\nWhen shipped by carrier, the pallet is left as close to the address as the carrier can manage, with no handling on our part.",
       },
       {
         heading: "Receiving the goods",
@@ -375,20 +357,13 @@ export const enLegalPages: LegalPageMap = {
   "moyens-de-paiement": {
     slug: "moyens-de-paiement",
     title: "Payment methods",
-    intro: intro(
-      "Payment methods accepted, transaction security and invoicing. The methods actually available are those shown during checkout.",
-    ),
+    intro:
+      "Here you will find the payment methods accepted on the shop, the measures that secure every transaction and our invoicing terms. The methods actually available for your order are those shown at the “Payment” step. This English version is provided for information only; in the event of any discrepancy, the French version prevails.",
     updatedAt: UPDATED_AT,
     sections: [
       {
         heading: "Methods accepted",
-        body: "The available payment methods are shown at the “Payment” step of checkout. Depending on the current configuration, they may include:",
-        list: [
-          "Bank card (Carte Bleue, Visa, Mastercard)",
-          "Advance bank transfer",
-          "PayPal",
-          "Cash on delivery, which must be stated when ordering",
-        ],
+        body: "Payment is currently made by advance bank transfer. If other payment methods are offered, they appear at the “Payment” step of checkout, which alone is authoritative.\n\nWe do not accept payment on delivery: our drivers do not collect any payment.",
       },
       {
         heading: "No surcharges",
@@ -396,15 +371,11 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Transaction security",
-        body: "Payment data is transmitted directly to the payment provider over an encrypted connection. It never passes through our servers in the clear and is never stored there.\n\nCard payments are subject to strong customer authentication in accordance with the second Payment Services Directive.",
+        body: "Payment data is transmitted directly to the payment provider over an encrypted connection. It never passes through our servers in the clear and is never stored there.\n\nWhere card payment is offered, it is subject to strong customer authentication in accordance with the second Payment Services Directive.",
       },
       {
         heading: "Advance bank transfer",
         body: "When paying by transfer, quote the order number as the reference: without it, matching is manual and delays preparation. The bank details appear on the confirmation page and in the confirmation email.\n\nThe order is prepared once the funds have actually been received. If no transfer reaches us within ten working days, the order is cancelled and the stock released.",
-      },
-      {
-        heading: "Cash on delivery",
-        body: "Cash payment on delivery must be stated when ordering: the drivers carry no change and the exact amount must be ready. The legal cap on cash payments between an individual with tax residence in France and a trader is €1,000 (article L112-6 of the French Monetary and Financial Code).",
       },
       {
         heading: "Invoice",
@@ -423,9 +394,8 @@ export const enLegalPages: LegalPageMap = {
   retours: {
     slug: "retours",
     title: "Returns & complaints",
-    intro: intro(
-      "What to do if a product is non-conforming, damaged or subject to withdrawal, and a reminder of the statutory guarantees available to you.",
-    ),
+    intro:
+      "Has a product arrived damaged, does it not match your order, or would you like to return it within the withdrawal period? This page explains what to do, step by step, and reminds you of the statutory guarantees you are entitled to. If in doubt, contact us before sending anything back: we reply within two working days. This English version is provided for information only; in the event of any discrepancy, the French version prevails.",
     updatedAt: UPDATED_AT,
     sections: [
       {
@@ -516,7 +486,7 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Do you deliver outside France?",
-        body: "We deliver anywhere in France, as well as to selected towns in Belgium.\n\nWithin France we deliver ourselves, on our own trailer. Elsewhere the goods travel on a pallet by freight carrier, and the service is then the carrier's. Either way, you are told before we come.",
+        body: "We deliver anywhere in France, as well as to selected towns in Belgium.\n\nDepending on your address, we either deliver ourselves on our own trailer or hand the pallet to a partner freight carrier, in which case the service is the carrier's. Either way, you are told before we come.",
       },
       {
         heading: "Can I choose the delivery date?",
@@ -559,7 +529,7 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Our own logistics",
-        body: "We deliver throughout France and to selected towns in Belgium, in two clearly distinct ways.\n\nIn Île-de-France we deliver ourselves, with our own trailer. No delivery notification card, no pallet sitting three days in a depot. We call the day before and give a two-hour window.\n\nElsewhere we ship on pallets by freight carrier: the service is then the carrier's, and we say so rather than let anyone assume otherwise.",
+        body: "We deliver throughout France and to selected towns in Belgium, in two clearly distinct ways.\n\nWhere your address is on our rounds, we deliver ourselves, with our own trailer. No delivery notification card, no pallet sitting three days in a depot. We call the day before and give a two-hour window.\n\nOtherwise we ship on pallets by freight carrier: the service is then the carrier's, and we say so rather than let anyone assume otherwise.",
       },
       {
         heading: "Where the wood comes from",

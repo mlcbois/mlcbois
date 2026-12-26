@@ -45,8 +45,8 @@ export interface LegalPage {
   readonly title: string;
   /**
    * Chapeau affiché avant les sections.
-   * Sur les pages juridiques, il commence par l'avertissement « modèle à faire
-   * valider par un juriste ». Absent sur la FAQ, « À propos » et « Contact ».
+   * Présente l'objet de la page en quelques phrases. Absent sur la FAQ,
+   * « À propos » et « Contact ».
    */
   readonly intro?: string;
   /** Contenu de la page. */

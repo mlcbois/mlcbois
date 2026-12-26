@@ -19,7 +19,7 @@
 import type { LegalPageMap } from "./types";
 
 /** Date de dernière révision rédactionnelle du corpus français. */
-const UPDATED_AT = "2026-07-30";
+const UPDATED_AT = "2026-12-26";
 
 /**
  * Coordonnées de l'entreprise.
@@ -63,14 +63,6 @@ export const COMPANY = {
 /** Adresse de retour (identique au siège dans ce modèle). */
 const RETURN_ADDRESS = `${COMPANY.name}, service retours, ${COMPANY.street}, ${COMPANY.city}, ${COMPANY.country}`;
 
-/** Avertissement placé en tête de chaque page juridique. */
-const DISCLAIMER =
-  "Avertissement : ce texte est un modèle rédigé avec soin pour la boutique en ligne MLC Bois. L'identité, l'adresse, l'immatriculation et le numéro de TVA sont ceux du registre. Restent à renseigner avant publication : le capital social, le nom du président, le téléphone, l'assureur et le médiateur de la consommation. Faites ensuite relire le texte par un juriste : c'est à cette condition seulement qu'il est utilisable en l'état.";
-
-/** Assemble le chapeau : avertissement puis texte d'introduction. */
-function intro(lead: string): string {
-  return `${DISCLAIMER}\n\n${lead}`;
-}
 
 export const frLegalPages: LegalPageMap = {
   /* ------------------------------------------------------------------ */
@@ -79,9 +71,8 @@ export const frLegalPages: LegalPageMap = {
   "mentions-legales": {
     slug: "mentions-legales",
     title: "Mentions légales",
-    intro: intro(
-      "Informations sur l'éditeur du site prévues à l'article 6 III de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN) et à l'article R123-237 du Code de commerce.",
-    ),
+    intro:
+      "Cette page réunit les informations légales relatives à l'éditeur et à l'hébergeur du site www.mlc-bois.com : identité de la société, immatriculation, coordonnées et directeur de la publication. Elles sont publiées conformément à l'article 6 III de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN) et à l'article R123-237 du Code de commerce.",
     updatedAt: UPDATED_AT,
     sections: [
       {
@@ -110,7 +101,7 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Immatriculation",
-        body: `Immatriculation au registre du commerce et des sociétés : ${COMPANY.register}.\n\nNuméro SIREN : ${COMPANY.siren}\nNuméro SIRET du siège : ${COMPANY.siret}\n\nCode APE / NAF : 4673A (commerce de gros de bois et de matériaux de construction) — à confirmer selon l'activité déclarée.`,
+        body: `Immatriculation au registre du commerce et des sociétés : ${COMPANY.register}.\n\nNuméro SIREN : ${COMPANY.siren}\nNuméro SIRET du siège : ${COMPANY.siret}\n\nCode APE / NAF : 4673A (commerce de gros de bois et de matériaux de construction).`,
       },
       {
         heading: "Numéro de TVA intracommunautaire",
@@ -141,9 +132,8 @@ export const frLegalPages: LegalPageMap = {
   cgv: {
     slug: "cgv",
     title: "Conditions générales de vente",
-    intro: intro(
-      "Les présentes conditions générales régissent les ventes conclues sur la boutique en ligne MLC Bois. Elles constituent le socle unique de la relation commerciale au sens de l'article L441-1 du Code de commerce.",
-    ),
+    intro:
+      "Les présentes conditions générales de vente (CGV) s'appliquent à toute commande passée sur la boutique en ligne MLC Bois. Elles précisent les droits et obligations de chacun à chaque étape : commande, prix, paiement, livraison, rétractation, garanties et réclamations. Nous vous invitons à les lire attentivement : leur acceptation est requise pour valider votre commande. Elles constituent le socle unique de la relation commerciale au sens de l'article L441-1 du Code de commerce.",
     updatedAt: UPDATED_AT,
     sections: [
       {
@@ -203,9 +193,8 @@ export const frLegalPages: LegalPageMap = {
   confidentialite: {
     slug: "confidentialite",
     title: "Politique de confidentialité",
-    intro: intro(
-      "Informations sur le traitement de vos données personnelles au sens des articles 13 et 14 du règlement (UE) 2016/679 (RGPD) et de la loi n° 78-17 du 6 janvier 1978 modifiée.",
-    ),
+    intro:
+      "Cette politique de confidentialité vous explique quelles données personnelles nous collectons lorsque vous consultez le site ou passez commande, dans quel but nous les utilisons, avec qui nous les partageons, combien de temps nous les conservons et comment exercer vos droits. Elle est établie conformément aux articles 13 et 14 du règlement (UE) 2016/679 (RGPD) et à la loi n° 78-17 du 6 janvier 1978 modifiée.",
     updatedAt: UPDATED_AT,
     sections: [
       {
@@ -312,9 +301,8 @@ export const frLegalPages: LegalPageMap = {
   retractation: {
     slug: "retractation",
     title: "Droit de rétractation",
-    intro: intro(
-      "Information précontractuelle sur le droit de rétractation, conforme aux articles L221-18 à L221-28 du Code de la consommation et au formulaire type de l'annexe à l'article R221-1.",
-    ),
+    intro:
+      "Lorsque vous achetez à distance en tant que consommateur, vous disposez d'un délai de quatorze jours pour revenir sur votre achat, sans avoir à vous justifier. Cette page détaille les modalités d'exercice de ce droit et ses effets, conformément aux articles L221-18 à L221-28 du Code de la consommation, et reproduit le formulaire type de rétractation prévu à l'annexe de l'article R221-1.",
     updatedAt: UPDATED_AT,
     sections: [
       {
@@ -366,19 +354,13 @@ export const frLegalPages: LegalPageMap = {
   livraison: {
     slug: "livraison",
     title: "Livraison",
-    intro: intro(
-      "Zones desservies, délais, tarifs et conditions de déchargement. Ces informations font partie de l'information précontractuelle exigée par l'article L221-5 du Code de la consommation.",
-    ),
+    intro:
+      "Cette page présente notre zone de livraison, nos délais, nos tarifs et les conditions de déchargement de votre commande. Le mode de livraison se choisit lors de la commande, et son coût définitif vous est toujours indiqué avant le paiement. Ces informations font partie de l'information précontractuelle prévue à l'article L221-5 du Code de la consommation.",
     updatedAt: UPDATED_AT,
     sections: [
       {
         heading: "Zone de livraison",
-        body: "Nous livrons en France et dans certaines villes de Belgique.\n\nTrois zones structurent nos tournées en France :",
-        list: [
-          "Zone A — Paris et petite couronne (75, 92, 93, 94) : livraison sous 48 heures",
-          "Zone B — grande couronne, Oise et Eure-et-Loir (77, 78, 91, 95, 60, 28) : livraison sous 3 à 5 jours ouvrés",
-          "Zone C — reste de la France : expédition sur palette par transporteur, 5 à 8 jours ouvrés",
-        ],
+        body: "Nous livrons en France métropolitaine et dans certaines villes de Belgique.\n\nSelon votre adresse, nous livrons nous-mêmes avec notre remorque ou confions la palette à un transporteur partenaire. Le mode retenu vous est confirmé après la commande. Si votre adresse ne peut pas être desservie, nous vous en informons avant toute préparation et vous remboursons intégralement.",
       },
       {
         heading: "Tarifs",
@@ -394,11 +376,11 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Prise de rendez-vous",
-        body: "Pour les zones A et B, nous appelons la veille et annonçons un créneau de deux heures. Vous n'avez pas à bloquer votre journée.\n\nPour la zone C, le transporteur prend contact directement selon ses propres procédures.",
+        body: "Lorsque nous livrons nous-mêmes, nous vous appelons la veille pour convenir d'un créneau de deux heures : vous n'avez pas à bloquer votre journée.\n\nLorsque la livraison est confiée à un transporteur, celui-ci prend contact avec vous selon ses propres procédures.",
       },
       {
         heading: "Déchargement",
-        body: "Le déchargement en bord de voirie ou dans l'allée est compris dans le prix, à condition qu'un véhicule de 7,5 tonnes puisse accéder et manœuvrer. Signalez tout accès étroit, portail bas, cour fermée ou stationnement contraint au moment de la commande : nous adaptons le véhicule.\n\nEn zone C, la palette est déposée au plus près du domicile par le transporteur, sans manutention de notre part.",
+        body: "Le déchargement en bord de voirie ou dans l'allée est compris dans le prix, à condition qu'un véhicule de 7,5 tonnes puisse accéder et manœuvrer. Signalez tout accès étroit, portail bas, cour fermée ou stationnement contraint au moment de la commande : nous adaptons le véhicule.\n\nEn cas d'expédition par transporteur, la palette est déposée au plus près du domicile, sans manutention de notre part.",
       },
       {
         heading: "Réception de la marchandise",
@@ -417,20 +399,13 @@ export const frLegalPages: LegalPageMap = {
   "moyens-de-paiement": {
     slug: "moyens-de-paiement",
     title: "Moyens de paiement",
-    intro: intro(
-      "Moyens de paiement acceptés, sécurité des transactions et facturation. Les moyens réellement actifs sont ceux affichés lors de la commande.",
-    ),
+    intro:
+      "Vous trouverez ici les moyens de paiement acceptés sur la boutique, les mesures qui sécurisent chaque transaction et nos modalités de facturation. Les moyens effectivement proposés pour votre commande sont ceux affichés à l'étape « Paiement ».",
     updatedAt: UPDATED_AT,
     sections: [
       {
         heading: "Moyens acceptés",
-        body: "Les moyens de paiement disponibles sont affichés à l'étape « Paiement » du tunnel de commande. Selon la configuration en vigueur, il peut s'agir de :",
-        list: [
-          "Carte bancaire (Carte Bleue, Visa, Mastercard)",
-          "Virement bancaire préalable",
-          "PayPal",
-          "Espèces à la livraison, à signaler impérativement lors de la commande",
-        ],
+        body: "Le paiement s'effectue actuellement par virement bancaire préalable. Si d'autres moyens de paiement sont proposés, ils apparaissent à l'étape « Paiement » du tunnel de commande, qui fait seule foi.\n\nNous n'acceptons pas le paiement à la livraison : les chauffeurs ne collectent aucun règlement.",
       },
       {
         heading: "Aucun frais supplémentaire",
@@ -438,15 +413,11 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Sécurité des transactions",
-        body: "Les données de paiement sont transmises directement au prestataire de paiement par une liaison chiffrée. Elles ne transitent jamais en clair par nos serveurs et n'y sont jamais conservées.\n\nLes paiements par carte font l'objet d'une authentification forte du client conformément à la deuxième directive sur les services de paiement.",
+        body: "Les données de paiement sont transmises directement au prestataire de paiement par une liaison chiffrée. Elles ne transitent jamais en clair par nos serveurs et n'y sont jamais conservées.\n\nLorsque le paiement par carte est proposé, il fait l'objet d'une authentification forte du client conformément à la deuxième directive sur les services de paiement.",
       },
       {
         heading: "Virement préalable",
         body: `En cas de virement, indiquez le numéro de commande en référence : sans lui, le rapprochement est manuel et retarde la préparation. Les coordonnées bancaires figurent sur la page de confirmation et dans l'e-mail de confirmation.\n\nLa commande est préparée après réception effective des fonds. Si aucun virement ne nous parvient sous dix jours ouvrés, la commande est annulée et le stock libéré.`,
-      },
-      {
-        heading: "Paiement à la livraison",
-        body: "Le paiement en espèces à la livraison doit être indiqué au moment de la commande : les chauffeurs ne transportent pas de monnaie et le montant doit être préparé à l'appoint. Le plafond légal de paiement en espèces entre un particulier domicilié fiscalement en France et un professionnel est de 1 000 € (article L112-6 du Code monétaire et financier).",
       },
       {
         heading: "Facture",
@@ -465,9 +436,8 @@ export const frLegalPages: LegalPageMap = {
   retours: {
     slug: "retours",
     title: "Retours & réclamations",
-    intro: intro(
-      "Marche à suivre en cas de produit non conforme, endommagé ou faisant l'objet d'une rétractation, et rappel des garanties légales dont vous bénéficiez.",
-    ),
+    intro:
+      "Un produit arrivé endommagé, non conforme à votre commande, ou que vous souhaitez retourner dans le délai de rétractation ? Cette page vous indique la marche à suivre, étape par étape, et rappelle les garanties légales dont vous bénéficiez. En cas de doute, contactez-nous avant tout renvoi : nous vous répondons sous deux jours ouvrés.",
     updatedAt: UPDATED_AT,
     sections: [
       {
@@ -558,7 +528,7 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Livrez-vous en dehors de la France ?",
-        body: "Nous livrons partout en France, ainsi que dans certaines villes de Belgique.\n\nEn France, nous livrons nous-mêmes avec notre remorque. Ailleurs, la marchandise part sur palette par transporteur : le service est alors celui du transporteur. Dans les deux cas, vous êtes prévenu avant le passage.",
+        body: "Nous livrons partout en France, ainsi que dans certaines villes de Belgique.\n\nSelon votre adresse, nous livrons nous-mêmes avec notre remorque ou confions la palette à un transporteur partenaire : le service est alors celui du transporteur. Dans les deux cas, vous êtes prévenu avant le passage.",
       },
       {
         heading: "Peut-on choisir la date de livraison ?",
@@ -601,7 +571,7 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Notre propre logistique",
-        body: "Nous livrons dans toute la France et dans certaines villes de Belgique, selon deux modes que nous distinguons clairement.\n\nEn Île-de-France, nous livrons nous-mêmes avec notre remorque. Pas d'avis de passage, pas de palette qui attend trois jours en dépôt. Nous appelons la veille et annonçons un créneau de deux heures.\n\nAilleurs, nous expédions sur palette par transporteur : le service est alors celui du transporteur, et nous le disons plutôt que de le laisser croire.",
+        body: "Nous livrons dans toute la France et dans certaines villes de Belgique, selon deux modes que nous distinguons clairement.\n\nLorsque votre adresse est sur nos tournées, nous livrons nous-mêmes avec notre remorque. Pas d'avis de passage, pas de palette qui attend trois jours en dépôt. Nous appelons la veille et annonçons un créneau de deux heures.\n\nSinon, nous expédions sur palette par transporteur : le service est alors celui du transporteur, et nous le disons plutôt que de le laisser croire.",
       },
       {
         heading: "Origine du bois",
