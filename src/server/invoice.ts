@@ -9,11 +9,12 @@
  *
  * Mentions reprises : nom et adresse complets du vendeur et de l'acheteur,
  * date d'émission et numéro de facture unique, quantité et désignation de
- * chaque article, date de livraison ou mention qu'elle suivra, et le total.
+ * chaque article, date de livraison ou mention qu'elle suivra, total hors
+ * taxe, taux et montant de TVA, total TTC (article 242 nonies A de l'annexe II
+ * au CGI), et le numéro de TVA intracommunautaire du vendeur.
  *
- * La TVA a été retirée du système : la facture ne présente ni taux ni montant
- * de taxe, seulement les prix réglés. Le numéro de TVA intracommunautaire du
- * vendeur reste affiché, il est exigé quel que soit le régime.
+ * Les montants archivés sont TTC, la TVA y étant contenue : le hors taxe est
+ * donc déduit du total (TTC − TVA), jamais l'inverse.
  *
  * pdf-lib n'embarque que les polices WinAnsi : tout caractère hors de ce jeu
  * doit être translittéré avant écriture, sinon la génération échoue.
@@ -494,7 +495,7 @@ export async function buildInvoicePdf(
   filet(f, f.y + 2);
 
   // ---- Totaux ----
-  assurerEspace(f, 92);
+  assurerEspace(f, 124);
   f.y -= 20;
 
   const totalLigne = (etiquette: string, valeur: string, fort = false) => {
@@ -524,7 +525,13 @@ export async function buildInvoicePdf(
   f.y -= 12;
   filet(f, f.y + 4, COL_TOTAUX, DROITE);
   f.y -= 12;
-  totalLigne("TOTAL", euros(order.totalCents), true);
+  if (order.taxRatePercent > 0) {
+    totalLigne("TOTAL HT", euros(order.totalCents - order.taxCents));
+    totalLigne(`TVA ${order.taxRatePercent} %`, euros(order.taxCents));
+    totalLigne("TOTAL TTC", euros(order.totalCents), true);
+  } else {
+    totalLigne("TOTAL", euros(order.totalCents), true);
+  }
 
   // ---- Moyen de paiement et coordonnées du virement ----
   const virement: Array<[string, string]> =
@@ -591,13 +598,13 @@ export async function buildInvoicePdf(
   // refonte de la facture. Une ligne de plus suffit à porter la même
   // information, sans toucher à la mise en page.
   pied(
-    `${COMPANY.name} · ${COMPANY.legalForm} · ${COMPANY.street} · ${COMPANY.city} · Tél. ${COMPANY.phone} · ${COMPANY.email} · ${COMPANY.register}`,
+    `${COMPANY.name} · ${COMPANY.legalForm} au capital de ${COMPANY.capital} · ${COMPANY.street} · ${COMPANY.city} · Tél. ${COMPANY.phone}`,
     7,
   );
   // Même style que le reste du pied de page plutôt qu'un encadré à part : la
   // TVA intracommunautaire reste une mention légale parmi d'autres, pas une
   // information qui mérite d'être mise en avant différemment des autres.
-  pied(`TVA intracommunautaire : ${COMPANY.vatId}`, 7);
+  pied(`${COMPANY.email} · ${COMPANY.register} · SIRET ${COMPANY.siret} · TVA intracommunautaire : ${COMPANY.vatId}`, 7);
 
   const octets = await doc.save();
   return Buffer.from(octets);

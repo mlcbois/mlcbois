@@ -63,15 +63,7 @@ export const categoryGroups: CategoryNavGroup[] = [
       },
     ],
   },
-  {
-    slug: "equipement",
-    href: "/equipement",
-    items: [
-      {
-        slug: "poele-a-bois",
-        href: "/equipement/poele-a-bois",
-        image: "/images/bois/kaminfeuer.jpg",
-      },
-    ],
-  },
+  // Le rayon « Poêles » (/equipement/poele-a-bois) est retiré tant qu'aucun
+  // poêle n'est en vente : son lien menait à une page 404. Pour le rétablir,
+  // créer la catégorie en base et ses produits, puis remettre l'entrée ici.
 ];

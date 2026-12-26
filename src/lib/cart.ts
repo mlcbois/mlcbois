@@ -16,11 +16,13 @@ export const CART_STORAGE_KEY = "mlc.cart.v1";
 /**
  * Taux de TVA appliqué, en points de pourcentage.
  *
- * Fixé à 0 : la TVA a été retirée du système. Les prix affichés sont les prix
- * réglés, sans décomposition hors taxe / taxe. `taxCents` vaut donc toujours 0
- * et aucune ligne de TVA n'apparaît sur la facture, les e-mails ou le panier.
+ * Taux réduit de 10 % : bois de chauffage et granulés à usage domestique
+ * (article 278 bis du CGI). Les prix affichés sont TTC ; la TVA est *contenue*
+ * dans le total et se déduit (TTC × 10 / 110), elle ne s'y ajoute jamais.
+ * Le taux est archivé sur chaque commande (`taxRatePercent`) : une commande
+ * passée avant ce réglage garde le taux qu'elle avait.
  */
-export const VAT_RATE_PERCENT = 0;
+export const VAT_RATE_PERCENT = 10;
 
 // ---- Modes de livraison ----
 //

@@ -186,6 +186,8 @@ function itemsTable(
     shippingMethod: string;
     freeShipping: string;
     grandTotal: string;
+    /** « dont TVA 10 % : 30,00 € », vide pour une commande sans TVA. */
+    vat: string;
   },
 ): string {
   const rows = order.items
@@ -227,7 +229,21 @@ function itemsTable(
                   ${summaryRow(labels.subtotal, formatCents(order.subtotalCents))}
                   ${summaryRow(shippingLabel, shippingValue)}
                   ${summaryRow(labels.grandTotal, formatCents(order.totalCents), true)}
+                  ${labels.vat ? `<tr>
+                    <td colspan="2" style="padding:2px 0 0 0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:20px; color:#4b5563;">${escapeHtml(labels.vat)}</td>
+                  </tr>` : ""}
                 </table>`;
+}
+
+/**
+ * Mention de TVA : la TVA est contenue dans le total TTC. Vide pour une
+ * commande archivée sans TVA.
+ */
+function vatText(order: OrderRecord, lang: "fr" | "en"): string {
+  if (order.taxRatePercent <= 0) return "";
+  return lang === "fr"
+    ? `Dont TVA ${order.taxRatePercent} % : ${formatCents(order.taxCents)} (total HT : ${formatCents(order.totalCents - order.taxCents)}).`
+    : `Including ${order.taxRatePercent}% VAT: ${formatCents(order.taxCents)} (excl. VAT: ${formatCents(order.totalCents - order.taxCents)}).`;
 }
 
 /**
@@ -342,6 +358,7 @@ export function buildOrderConfirmationEmail(
       ];
 
   const shippingMethod = shippingMethodText(order, lang);
+  const vatLabel = vatText(order, lang);
 
   const table = itemsTable(order, {
     article: fr ? "Article" : "Item",
@@ -351,7 +368,8 @@ export function buildOrderConfirmationEmail(
     shipping: fr ? "Livraison" : "Shipping",
     shippingMethod,
     freeShipping: fr ? "offerte" : "free",
-    grandTotal: fr ? "Total" : "Total",
+    grandTotal: fr ? "Total TTC" : "Total",
+    vat: vatLabel,
   });
 
   const payment = panel(fr ? "Paiement" : "Payment", [
@@ -440,7 +458,8 @@ export function buildOrderConfirmationEmail(
     "",
     `${fr ? "Sous-total" : "Subtotal"} : ${formatCents(order.subtotalCents)}`,
     `${fr ? "Livraison" : "Shipping"} — ${shippingMethod} : ${order.shippingCents === 0 ? (fr ? "offerte" : "free") : formatCents(order.shippingCents)}`,
-    `${fr ? "Total" : "Total"} : ${formatCents(order.totalCents)}`,
+    `${fr ? "Total TTC" : "Total"} : ${formatCents(order.totalCents)}`,
+    ...(vatLabel ? [vatLabel] : []),
     "",
     `${fr ? "Paiement" : "Payment"} : ${order.paymentMethodLabel}`,
     "",
@@ -492,7 +511,8 @@ export function buildOrderNotificationEmail(order: OrderRecord): Omit<MailMessag
     shipping: "Livraison",
     shippingMethod,
     freeShipping: "offerte",
-    grandTotal: "Total",
+    grandTotal: "Total TTC",
+    vat: vatText(order, "fr"),
   });
 
   const customer = panel("Client", [
@@ -536,7 +556,8 @@ export function buildOrderNotificationEmail(order: OrderRecord): Omit<MailMessag
     "",
     `Sous-total : ${formatCents(order.subtotalCents)}`,
     `Livraison : ${order.shippingCents === 0 ? "offerte" : formatCents(order.shippingCents)}`,
-    `Total : ${formatCents(order.totalCents)}`,
+    `Total TTC : ${formatCents(order.totalCents)}`,
+    ...(order.taxRatePercent > 0 ? [vatText(order, "fr")] : []),
     "",
     "Client :",
     [order.billing.firstName, order.billing.lastName].filter(Boolean).join(" "),

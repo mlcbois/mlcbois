@@ -142,7 +142,7 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "2. Produits et disponibilité",
-        body: "Les produits proposés sont ceux figurant sur le site au jour de la consultation, dans la limite des stocks disponibles. Les photographies et descriptions ont une valeur indicative : le bois est un produit naturel dont la teinte, l'écorce et le calibre varient d'un lot à l'autre sans que cela constitue un défaut de conformité.\n\nLes volumes sont exprimés en mètre cube apparent (MAP), c'est-à-dire le volume occupé par le bois versé en vrac. Un MAP correspond à environ 0,7 stère une fois rangé et à environ 0,4 mètre cube de bois réel. Les tolérances d'usage de la profession s'appliquent.\n\nEn cas d'indisponibilité après la commande, nous vous en informons sans délai et vous remboursons l'intégralité des sommes versées au plus tard dans les quatorze jours, conformément à l'article L216-3 du Code de la consommation.",
+        body: "Les produits proposés sont ceux figurant sur le site au jour de la consultation, dans la limite des stocks disponibles. Les photographies et descriptions ont une valeur indicative : le bois est un produit naturel dont la teinte, l'écorce et le calibre varient d'un lot à l'autre sans que cela constitue un défaut de conformité.\n\nLes volumes de bois bûche sont exprimés en stères : un stère correspond à un mètre cube de bûches rangées, air compris. Versé en vrac, un stère occupe environ 1,4 mètre cube apparent (MAP) ; il représente environ 0,6 mètre cube de bois réel. Les tolérances d'usage de la profession s'appliquent.\n\nEn cas d'indisponibilité après la commande, nous vous en informons sans délai et vous remboursons l'intégralité des sommes versées au plus tard dans les quatorze jours, conformément à l'article L216-3 du Code de la consommation.",
       },
       {
         heading: "3. Prix",
@@ -158,7 +158,7 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "6. Livraison",
-        body: `Nous livrons en France, ainsi que dans certaines villes de Belgique. Les zones, les délais et les tarifs figurent sur la page « Livraison ».\n\nLa livraison s'entend au seuil de la propriété : le déchargement en bord de voirie ou dans l'allée est compris dans le prix, à condition qu'un véhicule de 7,5 tonnes puisse accéder. Le rangement en cour, en cave ou au garage fait l'objet d'un supplément annoncé avant la commande.\n\nÀ défaut d'indication de date, nous livrons au plus tard trente jours après la conclusion du contrat (article L216-1 du Code de la consommation). En cas de manquement, vous pouvez nous enjoindre de livrer dans un délai supplémentaire raisonnable, puis résoudre le contrat si nous n'exécutons toujours pas.\n\nLes risques sont transférés au client au moment de la prise de possession physique du bien (article L216-4 du Code de la consommation).`,
+        body: `Nous livrons en France, ainsi que dans certaines villes de Belgique. Les zones, les délais et les tarifs figurent sur la page « Livraison ».\n\nLa livraison s'entend au seuil de la propriété : le déchargement en bord de voirie ou dans l'allée est compris dans le prix. Aucun frais de déchargement n'est facturé, y compris lorsque nous amenons les palettes jusqu'à votre garage ou votre lieu de stockage.\n\nÀ défaut d'indication de date, nous livrons au plus tard trente jours après la conclusion du contrat (article L216-1 du Code de la consommation). En cas de manquement, vous pouvez nous enjoindre de livrer dans un délai supplémentaire raisonnable, puis résoudre le contrat si nous n'exécutons toujours pas.\n\nLes risques sont transférés au client au moment de la prise de possession physique du bien (article L216-4 du Code de la consommation).`,
       },
       {
         heading: "7. Droit de rétractation",
@@ -359,20 +359,16 @@ export const frLegalPages: LegalPageMap = {
     sections: [
       {
         heading: "Zone de livraison",
-        body: "Nous livrons nous-mêmes, avec notre propre remorque, partout en France métropolitaine et dans certaines villes de Belgique. Pour une adresse en Belgique, nous vous confirmons la desserte et le délai avant toute préparation ; si votre ville n'est pas desservie, la commande vous est intégralement remboursée.\n\nTrois zones structurent nos tournées en France :",
+        body: "Nous livrons nous-mêmes partout en France métropolitaine et dans certaines villes de Belgique. Pour une adresse en Belgique, nous vous confirmons la desserte et le délai avant toute préparation ; si votre ville n'est pas desservie, la commande vous est intégralement remboursée.\n\nTrois zones structurent nos tournées en France :",
         list: [
-          "Zone A — Paris et petite couronne (75, 92, 93, 94) : livraison sous 48 heures",
+          "Zone A — Paris et petite couronne (75, 92, 93, 94) : livraison sous 3 jours",
           "Zone B — grande couronne, Oise et Eure-et-Loir (77, 78, 91, 95, 60, 28) : livraison sous 3 à 5 jours ouvrés",
           "Zone C — reste de la France : livraison sous 3 à 5 jours ouvrés",
         ],
       },
       {
         heading: "Tarifs",
-        body: "La livraison standard est offerte, sans montant minimum de commande, sous 3 à 5 jours ouvrés.\n\nLa livraison express est facturée 60,00 € et intervient sous 24 à 48 heures.\n\nLes suppléments éventuels sont annoncés avant la validation de la commande :",
-        list: [
-          "Accès étroit nécessitant la petite remorque : 20 €",
-          "Rangement en cour, en cave ou au garage : 35 € par mètre cube apparent",
-        ],
+        body: "La livraison standard est offerte, sans montant minimum de commande, sous 3 à 5 jours ouvrés.\n\nLa livraison express est facturée 60,00 € et intervient sous 24 à 48 heures.\n\nAucun supplément n'est facturé pour le déchargement, ni pour amener les palettes jusqu'à votre lieu de stockage.",
       },
       {
         heading: "Délais",
@@ -384,7 +380,7 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Déchargement",
-        body: "Le déchargement en bord de voirie ou dans l'allée est compris dans le prix, à condition qu'un véhicule de 7,5 tonnes puisse accéder et manœuvrer. Signalez tout accès étroit, portail bas, cour fermée ou stationnement contraint au moment de la commande : nous adaptons le véhicule.",
+        body: "Le déchargement est compris dans le prix, sans aucun frais supplémentaire : en bord de voirie, dans l'allée ou, grâce à nos transpalettes, jusqu'à votre garage ou votre lieu de stockage. Signalez tout accès étroit, portail bas, cour fermée ou stationnement contraint au moment de la commande, afin que nous préparions la livraison.",
       },
       {
         heading: "Réception de la marchandise",
@@ -499,15 +495,15 @@ export const frLegalPages: LegalPageMap = {
     sections: [
       {
         heading: "Quelle quantité de bois pour un hiver ?",
-        body: "Cela dépend de l'appareil et de l'usage. Pour un poêle à bûches utilisé en chauffage d'appoint le soir et le week-end, comptez 5 à 8 mètres cubes apparents par saison. En chauffage principal dans une maison correctement isolée, comptez 12 à 18 MAP.\n\nPour situer ces volumes : un mètre cube apparent représente environ 0,7 stère une fois rangé, et pèse de l'ordre de 420 kg en feuillu à moins de 18 % d'humidité. En cas de doute sur la quantité, appelez-nous plutôt que de commander au jugé.",
+        body: "Cela dépend de l'appareil et de l'usage. Pour un poêle à bûches utilisé en chauffage d'appoint le soir et le week-end, comptez 3,5 à 5,5 stères par saison. En chauffage principal dans une maison correctement isolée, comptez 8 à 12 stères.\n\nPour situer ces volumes : un stère, c'est un mètre cube de bûches rangées. Il pèse de l'ordre de 500 kg en feuillu à moins de 18 % d'humidité et occupe environ 1,4 m³ une fois versé en vrac. En cas de doute sur la quantité, appelez-nous plutôt que de commander au jugé.",
       },
       {
         heading: "Quelle longueur de bûche choisir ?",
-        body: "Mesurez la largeur du foyer et retirez cinq centimètres de chaque côté. Les longueurs de 25 cm conviennent aux [poêles compacts](/equipement/poele-a-bois), 33 cm est la longueur la plus courante, 50 cm s'adresse aux inserts larges et aux cheminées ouvertes.\n\nEn cas de doute, prenez la longueur inférieure : une bûche trop longue ne rentre pas, une bûche trop courte brûle très bien.",
+        body: "Mesurez la largeur du foyer et retirez cinq centimètres de chaque côté. Les longueurs de 25 cm conviennent aux poêles compacts, 33 cm est la longueur la plus courante, 50 cm s'adresse aux inserts larges et aux cheminées ouvertes.\n\nEn cas de doute, prenez la longueur inférieure : une bûche trop longue ne rentre pas, une bûche trop courte brûle très bien.",
       },
       {
         heading: "Quelle différence entre MAP, stère et mètre cube réel ?",
-        body: "Un mètre cube apparent (MAP) est un mètre cube de bois [versé en vrac](/bois-de-chauffage/vrac). Rangé proprement, le même volume donne environ 0,7 stère. En retirant tout l'air entre les bûches, il reste environ 0,4 mètre cube de bois réel.\n\nNous vendons au mètre cube apparent, parce que c'est la quantité qui arrive réellement chez vous.",
+        body: "Un mètre cube apparent (MAP) est un mètre cube de bois [versé en vrac](/bois-de-chauffage/vrac). Rangé proprement, le même volume donne environ 0,7 stère. En retirant tout l'air entre les bûches, il reste environ 0,4 mètre cube de bois réel.\n\nNos prix sont exprimés au stère, l'unité de référence du bois de chauffage : vous comparez ainsi nos offres à celles de n'importe quel vendeur. En vrac, un stère occupe environ 1,4 MAP une fois déversé.",
       },
       {
         heading: "Le bois est-il vraiment sec ?",
@@ -532,7 +528,7 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Livrez-vous en dehors de la France ?",
-        body: "Oui : nous livrons nous-mêmes, avec notre propre remorque, partout en France ainsi que dans certaines villes de Belgique. Pour une adresse belge, nous vous confirmons la desserte avant toute préparation. Dans tous les cas, vous êtes prévenu la veille du passage.",
+        body: "Oui : nous livrons nous-mêmes partout en France ainsi que dans certaines villes de Belgique. Pour une adresse belge, nous vous confirmons la desserte avant toute préparation. Dans tous les cas, vous êtes prévenu la veille du passage.",
       },
       {
         heading: "Peut-on choisir la date de livraison ?",
@@ -540,7 +536,7 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Où le bois est-il déposé, et si l'accès est difficile ?",
-        body: "Le déchargement en bord de voirie est compris dans le prix. Nous disposons de transpalettes pour amener les palettes jusqu'à votre garage ou votre parking de stockage.\n\nSignalez tout accès étroit, portail bas, cour fermée ou stationnement contraint au moment de la commande : nous adaptons le véhicule. Sans cette information, le camion se présente et un déplacement sans livraison possible reste facturé.",
+        body: "Le déchargement est compris dans le prix, sans aucun frais supplémentaire. Nous disposons de transpalettes pour amener les palettes jusqu'à votre garage ou votre lieu de stockage.\n\nSignalez tout accès étroit, portail bas, cour fermée ou stationnement contraint au moment de la commande : nous préparons la livraison en conséquence.",
       },
       {
         heading: "Puis-je commander sans créer de compte ?",
@@ -575,7 +571,7 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Notre propre logistique",
-        body: "Nous livrons nous-mêmes, avec notre propre remorque, partout en France et dans certaines villes de Belgique. Pas d'avis de passage, pas de palette qui attend trois jours dans un dépôt de transporteur : c'est notre équipe qui charge, livre et décharge.\n\nNous appelons la veille et annonçons un créneau de deux heures.",
+        body: "Nous livrons nous-mêmes partout en France et dans certaines villes de Belgique. Pas d'avis de passage, pas de palette qui attend trois jours dans un dépôt de transporteur : c'est notre équipe qui charge, livre et décharge.\n\nNous appelons la veille et annonçons un créneau de deux heures.",
       },
       {
         heading: "Origine du bois",

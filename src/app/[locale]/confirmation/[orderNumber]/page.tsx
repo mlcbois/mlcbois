@@ -265,6 +265,14 @@ export default async function OrderConfirmationPage({
                     <dd className="font-black text-primary">{formatPrice(order.totalCents)}</dd>
                   </div>
                 </dl>
+                  {order.taxRatePercent > 0 && (
+                    <p className="mt-1 text-right text-xs text-muted-foreground">
+                      {t("vatIncluded", {
+                        rate: order.taxRatePercent,
+                        amount: formatPrice(order.taxCents),
+                      })}
+                    </p>
+                  )}
               </section>
 
               {/* Instructions de paiement selon le mode choisi */}

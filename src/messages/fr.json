@@ -31,18 +31,18 @@
     "lieferzusage": "Livraison en France et Belgique",
     "beratung": "Conseil & commande",
     "oeffnung": "Lun–Ven 8h–17h · Sam 9h–13h",
-    "lieferbanner": "Livraison offerte dès 6 MAP",
+    "lieferbanner": "Livraison standard offerte",
     "anrufenAria": "Appeler le {nummer}"
   },
   "hero": {
     "eyebrow": "Séché en séchoir · humidité sur brut inférieure à 18 %",
     "titel": "Bois de chauffage et pellets",
     "titelAkzent": "qui brûlent dès qu'ils arrivent.",
-    "beschreibung": "Hêtre, chêne, bouleau et frêne issus de forêts françaises. 72 heures en séchoir, puis directement sur la remorque. Vous ne le stockez pas deux étés : vous chauffez le soir même.",
+    "beschreibung": "Hêtre, chêne, bouleau et frêne issus de forêts françaises. 72 heures en séchoir, puis directement chez vous. Vous ne le stockez pas deux étés : vous chauffez le soir même.",
     "bildAlt": "Bûches de hêtre fendues, rangées dans le séchoir",
     "belege": {
       "feuchte": "Humidité sur brut après séchage, mesurée sur chaque lot",
-      "lieferung": "Délai en Île-de-France, 3 à 8 jours dans le reste de la France",
+      "lieferung": "Délai à Paris et en petite couronne, 3 à 5 jours ouvrés dans le reste de la France",
       "heizwert": "Pouvoir calorifique du hêtre par stère"
     },
     "ctaCatalogue": "Voir nos bois"
@@ -60,7 +60,7 @@
   },
   "trust": {
     "feuchte": "Chaque lot mesuré avant le départ",
-    "lieferung": "Partout en France et Belgique, 48 h en Île-de-France",
+    "lieferung": "Partout en France et Belgique, sous 3 jours à Paris et en petite couronne",
     "laengen": "Trois longueurs de bûche, fendues et prêtes à brûler",
     "herkunft": "Bois issu de forêts françaises, certifié PEFC"
   },
@@ -614,11 +614,11 @@
   },
   "sortiment": {
     "eyebrow": "Catalogue",
-    "titel": "Cinq rayons, un seul degré de séchage",
-    "einleitung": "Du bois bûche en vrac ou sur palette, des granulés, du bois compressé et des poêles. Tout est séché en séchoir et part de notre dépôt de Saint-Denis vers toute la France et la Belgique.",
+    "titel": "Quatre rayons, un seul degré de séchage",
+    "einleitung": "Du bois bûche en vrac ou sur palette, des granulés et du bois compressé. Tout est séché en séchoir et part de notre dépôt de Saint-Denis vers toute la France et la Belgique.",
     "artikel": "{anzahl} articles",
     "beschreibung": {
-      "vrac": "Livré en grande caisse et déversé chez vous. Le meilleur prix au mètre cube apparent.",
+      "vrac": "Livré et déversé chez vous. Notre meilleur prix au stère.",
       "palette": "Rangé et cerclé sur palette, déposé au sol. Rien à empiler dans l'urgence.",
       "granules": "Certifiés DINplus, pour poêle et chaudière à granulés.",
       "bois-compresse": "Un tiers de la place, des braises qui tiennent la nuit.",
@@ -681,7 +681,7 @@
   "lieferung": {
     "eyebrow": "Livraison",
     "titel": "Du dépôt jusque devant chez vous",
-    "einleitung": "Nous livrons nous-mêmes, avec notre propre remorque, partout en France et dans certaines villes de Belgique. Vous êtes prévenu la veille du passage.",
+    "einleitung": "Nous livrons nous-mêmes partout en France et dans certaines villes de Belgique. Vous êtes prévenu la veille du passage.",
     "schritte": {
       "bestellung": {
         "titel": "Commande",
@@ -693,7 +693,7 @@
       },
       "abladen": {
         "titel": "Déchargement",
-        "text": "Le déchargement en bord de voirie est compris dans le prix. Nous disposons des transpalettes pour transporter les palettes jusqu'à votre garage ou parking de stockage."
+        "text": "Le déchargement est compris dans le prix. Nos transpalettes amènent les palettes jusqu'à votre garage ou votre lieu de stockage, sans frais supplémentaire."
       }
     },
     "tabelle": {
@@ -732,7 +732,7 @@
     "fragen": {
       "srm": {
         "frage": "Quelle différence entre le mètre cube apparent, le stère et le mètre cube réel ?",
-        "antwort": "Un mètre cube apparent (MAP) est un mètre cube de bois versé en vrac, tel qu'il tombe de la benne. Rangé proprement, le même volume donne environ 0,7 stère. Si l'on retire tout l'air entre les bûches, il reste à peu près 0,4 mètre cube de bois réel. Nous vendons au mètre cube apparent, parce que c'est la quantité qui arrive réellement chez vous."
+        "antwort": "Un mètre cube apparent (MAP) est un mètre cube de bois versé en vrac. Rangé proprement, le même volume donne environ 0,7 stère. Si l'on retire tout l'air entre les bûches, il reste à peu près 0,4 mètre cube de bois réel. Nos prix sont exprimés au stère, l'unité de référence du bois de chauffage. En vrac, un stère occupe environ 1,4 MAP une fois déversé."
       },
       "trocken": {
         "frage": "Comment savoir si le bois est vraiment sec ?",
@@ -748,11 +748,11 @@
       },
       "livraison": {
         "frage": "Combien coûte la livraison et sous quel délai ?",
-        "antwort": "La livraison standard est offerte, sans minimum de commande, sous 3 à 5 jours ouvrés. La livraison express est facturée 60 € et intervient sous 24 à 48 heures. Nous livrons nous-mêmes, avec notre propre remorque, partout en France et dans certaines villes de Belgique, et vous prévenons la veille du passage."
+        "antwort": "La livraison standard est offerte, sans minimum de commande, sous 3 à 5 jours ouvrés. La livraison express est facturée 60 € et intervient sous 24 à 48 heures. Nous livrons nous-mêmes partout en France et dans certaines villes de Belgique, et vous prévenons la veille du passage."
       },
       "abladen": {
         "frage": "Où le bois est-il déposé exactement ?",
-        "antwort": "Le déchargement en bord de voirie est compris dans le prix. Nous disposons de transpalettes pour amener les palettes jusqu'à votre garage ou votre parking de stockage. Signalez un accès étroit, un portail bas ou une cour fermée au moment de la commande : nous adaptons le véhicule."
+        "antwort": "Le déchargement est compris dans le prix, sans aucun frais supplémentaire. Nous disposons de transpalettes pour amener les palettes jusqu'à votre garage ou votre lieu de stockage. Signalez un accès étroit, un portail bas ou une cour fermée au moment de la commande : nous préparons la livraison en conséquence."
       }
     }
   },

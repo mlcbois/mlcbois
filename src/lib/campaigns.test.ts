@@ -120,11 +120,11 @@ describe("totaux du panier", () => {
     assert.equal(totals.shippingCents, 6_000);
   });
 
-  it("n'applique aucune TVA (TVA retirée du système)", () => {
+  it("déduit la TVA à 10 % contenue dans le total TTC, livraison comprise", () => {
     const standard = computeTotals([line(2_999)]);
     const express = computeTotals([line(2_999)], { shippingMethodKey: "express" });
-    assert.equal(standard.taxCents, 0);
-    assert.equal(express.taxCents, 0);
+    assert.equal(standard.taxCents, 273); // 29,99 € TTC × 10 / 110
+    assert.equal(express.taxCents, 818); // 89,99 € TTC, express compris
   });
 });
 

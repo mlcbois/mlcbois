@@ -31,18 +31,18 @@
     "lieferzusage": "Delivery in France and Belgium",
     "beratung": "Advice & orders",
     "oeffnung": "Mon–Fri 8am–5pm · Sat 9am–1pm",
-    "lieferbanner": "Free delivery from 6 loose m³",
+    "lieferbanner": "Free standard delivery",
     "anrufenAria": "Call: {nummer}"
   },
   "hero": {
     "eyebrow": "Kiln-dried · under 18 % moisture content",
     "titel": "Firewood and wood pellets",
     "titelAkzent": "that burn the day they arrive.",
-    "beschreibung": "Beech, oak, birch and ash from French forests. 72 hours in the kiln, then straight onto the trailer. You won't stack it for two summers — you'll heat with it the same evening.",
+    "beschreibung": "Beech, oak, birch and ash from French forests. 72 hours in the kiln, then straight to your door. You won't stack it for two summers — you'll heat with it the same evening.",
     "bildAlt": "Split beech logs, neatly stacked in the drying kiln",
     "belege": {
       "feuchte": "Moisture content after kiln drying, measured on every batch",
-      "lieferung": "Delivery time in Île-de-France, 3 to 8 days elsewhere in France",
+      "lieferung": "Delivery time in Paris and the inner suburbs, 3 to 5 working days elsewhere in France",
       "heizwert": "Calorific value of beech per stacked m³"
     },
     "ctaCatalogue": "Browse our wood"
@@ -60,7 +60,7 @@
   },
   "trust": {
     "feuchte": "Every batch measured before it leaves",
-    "lieferung": "Anywhere in France and Belgium, 48 h in Île-de-France",
+    "lieferung": "Anywhere in France and Belgium, within 3 days in Paris and the inner suburbs",
     "laengen": "Three log lengths, split and ready to burn",
     "herkunft": "Wood from French forests, PEFC certified"
   },
@@ -614,11 +614,11 @@
   },
   "sortiment": {
     "eyebrow": "Range",
-    "titel": "Five aisles, one level of dryness",
-    "einleitung": "Split logs loose or on pallets, pellets, compressed logs and stoves. All kiln-dried, shipped from our Saint-Denis depot to anywhere in France and Belgium.",
+    "titel": "Four aisles, one level of dryness",
+    "einleitung": "Split logs loose or on pallets, pellets and compressed logs. All kiln-dried, shipped from our Saint-Denis depot to anywhere in France and Belgium.",
     "artikel": "{anzahl} items",
     "beschreibung": {
-      "vrac": "Delivered in a large crate and tipped at your door. Best price per cubic metre.",
+      "vrac": "Delivered and tipped at your door. Our best price per stère.",
       "palette": "Stacked and strapped on a pallet, set down on the ground. Nothing to stack in a hurry.",
       "granules": "DINplus certified, for pellet stoves and boilers.",
       "bois-compresse": "A third of the space, embers through the night.",
@@ -681,7 +681,7 @@
   "lieferung": {
     "eyebrow": "Delivery",
     "titel": "From the depot to your driveway",
-    "einleitung": "We deliver ourselves, on our own trailer, anywhere in France and to selected towns in Belgium. You are told the day before we come.",
+    "einleitung": "We deliver ourselves anywhere in France and to selected towns in Belgium. You are told the day before we come.",
     "schritte": {
       "bestellung": {
         "titel": "Order",
@@ -693,7 +693,7 @@
       },
       "abladen": {
         "titel": "Unloading",
-        "text": "Kerbside unloading is included in the price. Stacking in a yard, cellar or garage costs €35 per loose cubic metre."
+        "text": "Unloading is included in the price. Our pallet trucks take the pallets through to your garage or storage area, at no extra charge."
       }
     },
     "tabelle": {
@@ -732,7 +732,7 @@
     "fragen": {
       "srm": {
         "frage": "What is the difference between a loose cubic metre, a stacked cubic metre and a solid cubic metre?",
-        "antwort": "A loose cubic metre is a cubic metre of wood tipped in loose, just as it falls out of the bin. Neatly stacked, the same quantity comes to roughly 0.7 stacked cubic metres. Take out all the air between the logs and about 0.4 solid cubic metres of actual wood remains. We sell by the loose cubic metre, because that is the quantity that actually arrives at your place."
+        "antwort": "A loose cubic metre is a cubic metre of wood tipped in loose. Neatly stacked, the same quantity comes to roughly 0.7 stacked cubic metres. Take out all the air between the logs and about 0.4 solid cubic metres of actual wood remains. Our prices are quoted per stère, the standard unit for firewood. Tipped in loose, one stère takes up roughly 1.4 loose cubic metres."
       },
       "trocken": {
         "frage": "How do I know the wood is really dry?",
@@ -748,11 +748,11 @@
       },
       "livraison": {
         "frage": "How much does delivery cost, and how long does it take?",
-        "antwort": "Standard delivery is free, with no minimum order, within 3 to 5 working days. Express delivery costs €60 and arrives within 24 to 48 hours. We deliver ourselves, on our own trailer, anywhere in France and to selected towns in Belgium, and tell you the day before we come."
+        "antwort": "Standard delivery is free, with no minimum order, within 3 to 5 working days. Express delivery costs €60 and arrives within 24 to 48 hours. We deliver ourselves anywhere in France and to selected towns in Belgium, and tell you the day before we come."
       },
       "abladen": {
         "frage": "Where exactly is the wood left?",
-        "antwort": "Kerbside unloading is included in the price. We carry pallet trucks, so pallets can be taken through to your garage or storage bay. Tell us about a narrow entrance, a low gate or an enclosed courtyard when you order and we will bring the right vehicle."
+        "antwort": "Unloading is included in the price, with no extra charge. We carry pallet trucks, so pallets can be taken through to your garage or storage area. Tell us about a narrow entrance, a low gate or an enclosed courtyard when you order, so that we can prepare the delivery."
       }
     }
   },

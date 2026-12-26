@@ -100,7 +100,7 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "2. Products and availability",
-        body: "The products on offer are those shown on the site on the day of consultation, while stocks last. Photographs and descriptions are indicative: wood is a natural product whose colour, bark and size vary from batch to batch without this constituting a lack of conformity.\n\nVolumes are expressed in loose cubic metres, that is, the volume occupied by wood tipped in loose. One loose cubic metre corresponds to roughly 0.7 stacked cubic metres and to roughly 0.4 solid cubic metres of actual wood. Customary trade tolerances apply.\n\nShould an item become unavailable after the order, we will inform you without delay and refund all sums paid within fourteen days at the latest, in accordance with article L216-3 of the French Consumer Code.",
+        body: "The products on offer are those shown on the site on the day of consultation, while stocks last. Photographs and descriptions are indicative: wood is a natural product whose colour, bark and size vary from batch to batch without this constituting a lack of conformity.\n\nLog volumes are expressed in stères (stacked cubic metres): one stère is one cubic metre of stacked logs, air gaps included. Tipped in loose, one stère takes up roughly 1.4 loose cubic metres; it represents roughly 0.6 solid cubic metres of actual wood. Customary trade tolerances apply.\n\nShould an item become unavailable after the order, we will inform you without delay and refund all sums paid within fourteen days at the latest, in accordance with article L216-3 of the French Consumer Code.",
       },
       {
         heading: "3. Prices",
@@ -116,7 +116,7 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "6. Delivery",
-        body: `We deliver within France, as well as to selected towns in Belgium. Zones, lead times and rates are set out on the “Delivery” page.\n\nDelivery is made to the boundary of the property: kerbside or driveway unloading is included in the price, provided a 7.5-tonne vehicle can gain access. Stacking in a yard, cellar or garage is subject to a supplement announced before the order.\n\nIn the absence of a stated date, we deliver no later than thirty days after the contract is concluded (article L216-1 of the French Consumer Code). If we fail to do so, you may require us to deliver within a reasonable additional period and then terminate the contract if we still fail to perform.\n\nRisk passes to the customer when physical possession of the goods is taken (article L216-4 of the French Consumer Code).`,
+        body: `We deliver within France, as well as to selected towns in Belgium. Zones, lead times and rates are set out on the “Delivery” page.\n\nDelivery is made to the boundary of the property: kerbside or driveway unloading is included in the price. No unloading fee is ever charged, including when we take the pallets through to your garage or storage area.\n\nIn the absence of a stated date, we deliver no later than thirty days after the contract is concluded (article L216-1 of the French Consumer Code). If we fail to do so, you may require us to deliver within a reasonable additional period and then terminate the contract if we still fail to perform.\n\nRisk passes to the customer when physical possession of the goods is taken (article L216-4 of the French Consumer Code).`,
       },
       {
         heading: "7. Right of withdrawal",
@@ -317,20 +317,16 @@ export const enLegalPages: LegalPageMap = {
     sections: [
       {
         heading: "Delivery area",
-        body: "We deliver ourselves, on our own trailer, anywhere in metropolitan France and to selected towns in Belgium. For an address in Belgium we confirm coverage and lead time before any preparation; if your town is not served, the order is refunded in full.\n\nOur rounds within France are organised in three zones:",
+        body: "We deliver ourselves anywhere in metropolitan France and to selected towns in Belgium. For an address in Belgium we confirm coverage and lead time before any preparation; if your town is not served, the order is refunded in full.\n\nOur rounds within France are organised in three zones:",
         list: [
-          "Zone A — Paris and inner suburbs (75, 92, 93, 94): delivery within 48 hours",
+          "Zone A — Paris and inner suburbs (75, 92, 93, 94): delivery within 3 days",
           "Zone B — outer Île-de-France, Oise and Eure-et-Loir (77, 78, 91, 95, 60, 28): delivery within 3 to 5 working days",
           "Zone C — rest of France: delivery within 3 to 5 working days",
         ],
       },
       {
         heading: "Rates",
-        body: "Standard delivery is free, with no minimum order value, within 3 to 5 working days.\n\nExpress delivery costs €60.00 and arrives within 24 to 48 hours.\n\nAny supplements are announced before the order is confirmed:",
-        list: [
-          "Narrow access requiring the small trailer: €20",
-          "Stacking in a yard, cellar or garage: €35 per loose cubic metre",
-        ],
+        body: "Standard delivery is free, with no minimum order value, within 3 to 5 working days.\n\nExpress delivery costs €60.00 and arrives within 24 to 48 hours.\n\nNo supplement is charged for unloading, or for taking the pallets through to your storage area.",
       },
       {
         heading: "Lead times",
@@ -342,7 +338,7 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Unloading",
-        body: "Kerbside or driveway unloading is included in the price, provided a 7.5-tonne vehicle can access and manoeuvre. Tell us about any narrow access, low gate, enclosed courtyard or parking restriction when ordering: we will adapt the vehicle.",
+        body: "Unloading is included in the price, with no extra charge: at the kerbside, in the driveway or, with our pallet trucks, through to your garage or storage area. Tell us about any narrow access, low gate, enclosed courtyard or parking restriction when ordering, so that we can prepare the delivery.",
       },
       {
         heading: "Receiving the goods",
@@ -457,15 +453,15 @@ export const enLegalPages: LegalPageMap = {
     sections: [
       {
         heading: "How much wood do I need for a winter?",
-        body: "It depends on the appliance and how you use it. For a log stove used as supplementary heating in the evening and at weekends, allow 5 to 8 loose cubic metres per season. As primary heating in a reasonably insulated house, allow 12 to 18.\n\nTo picture those volumes: one loose cubic metre is roughly 0.7 stacked cubic metres once stacked, and weighs around 420 kg in hardwood below 18 % moisture. If you are unsure about the quantity, call us rather than guess.",
+        body: "It depends on the appliance and how you use it. For a log stove used as supplementary heating in the evening and at weekends, allow 3.5 to 5.5 stères per season. As primary heating in a reasonably insulated house, allow 8 to 12 stères.\n\nTo picture those volumes: one stère is one cubic metre of stacked logs. It weighs around 500 kg in hardwood below 18 % moisture and takes up roughly 1.4 m³ once tipped in loose. If you are unsure about the quantity, call us rather than guess.",
       },
       {
         heading: "Which log length should I choose?",
-        body: "Measure the width of the firebox and take five centimetres off each side. 25 cm suits [compact stoves](/equipement/poele-a-bois), 33 cm is the most common length, 50 cm is for wide inserts and open fireplaces.\n\nIf in doubt, take the shorter length: a log that is too long will not fit, whereas a shorter one burns perfectly well.",
+        body: "Measure the width of the firebox and take five centimetres off each side. 25 cm suits compact stoves, 33 cm is the most common length, 50 cm is for wide inserts and open fireplaces.\n\nIf in doubt, take the shorter length: a log that is too long will not fit, whereas a shorter one burns perfectly well.",
       },
       {
         heading: "What is the difference between loose, stacked and solid cubic metres?",
-        body: "A loose cubic metre is a cubic metre of [wood tipped in loose](/bois-de-chauffage/vrac). Neatly stacked, the same volume gives roughly 0.7 stacked cubic metres. Remove all the air between the logs and about 0.4 solid cubic metres of actual wood remains.\n\nWe sell by the loose cubic metre, because that is the quantity that actually arrives at your place.",
+        body: "A loose cubic metre is a cubic metre of [wood tipped in loose](/bois-de-chauffage/vrac). Neatly stacked, the same volume gives roughly 0.7 stacked cubic metres. Remove all the air between the logs and about 0.4 solid cubic metres of actual wood remains.\n\nOur prices are quoted per stère, the standard unit for firewood, so you can compare our offers with any other seller's. Tipped in loose, one stère takes up roughly 1.4 loose cubic metres.",
       },
       {
         heading: "Is the wood really dry?",
@@ -490,7 +486,7 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Do you deliver outside France?",
-        body: "Yes: we deliver ourselves, on our own trailer, anywhere in France and to selected towns in Belgium. For a Belgian address we confirm coverage before any preparation. Either way, you are told the day before we come.",
+        body: "Yes: we deliver ourselves anywhere in France and to selected towns in Belgium. For a Belgian address we confirm coverage before any preparation. Either way, you are told the day before we come.",
       },
       {
         heading: "Can I choose the delivery date?",
@@ -498,7 +494,7 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Where is the wood left, and what if access is difficult?",
-        body: "Kerbside unloading is included in the price. We carry pallet trucks, so pallets can be taken through to your garage or storage bay.\n\nTell us about any narrow entrance, low gate, enclosed courtyard or parking restriction when you order and we will bring the right vehicle. Without that information the lorry turns up, and a wasted journey is still charged.",
+        body: "Unloading is included in the price, with no extra charge. We carry pallet trucks, so pallets can be taken through to your garage or storage area.\n\nTell us about any narrow entrance, low gate, enclosed courtyard or parking restriction when you order, so that we can prepare the delivery.",
       },
       {
         heading: "Can I order without creating an account?",
@@ -533,7 +529,7 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Our own logistics",
-        body: "We deliver ourselves, on our own trailer, throughout France and to selected towns in Belgium. No delivery notification card, no pallet sitting three days in a carrier's depot: our own team loads, delivers and unloads.\n\nWe call the day before and give a two-hour window.",
+        body: "We deliver ourselves throughout France and to selected towns in Belgium. No delivery notification card, no pallet sitting three days in a carrier's depot: our own team loads, delivers and unloads.\n\nWe call the day before and give a two-hour window.",
       },
       {
         heading: "Where the wood comes from",

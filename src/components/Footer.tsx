@@ -97,8 +97,7 @@ export async function Footer() {
           ))}
         </div>
 
-        {/* Liste figée : le pied de page annonce toujours virement, carte et
-            PayPal, même si l'un d'eux est désactivé dans /admin/payments. */}
+        {/* Liste figée, limitée aux moyens réellement proposés à la caisse. */}
         <div className="mt-8 border-t border-white/10 pt-6">
           <PaymentMethodsBar source="vitrine" />
         </div>

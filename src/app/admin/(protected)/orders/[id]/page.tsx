@@ -157,6 +157,12 @@ export default async function AdminOrderDetailPage({
                 <dt className="font-black text-foreground">Total</dt>
                 <dd className="font-black text-primary">{formatPrice(order.totalCents)}</dd>
               </div>
+              {order.taxRatePercent > 0 && (
+                <div className="flex justify-between text-xs">
+                  <dt className="text-muted-foreground">Dont TVA {order.taxRatePercent} %</dt>
+                  <dd className="text-muted-foreground">{formatPrice(order.taxCents)}</dd>
+                </div>
+              )}
             </dl>
           </section>
 

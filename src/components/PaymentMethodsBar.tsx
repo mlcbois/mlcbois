@@ -43,15 +43,13 @@ function feeLabelFor(feeLabel: string, freeLabel: string): string {
 }
 
 /**
- * Liste figée du pied de page : elle annonce toujours ces trois moyens, quels
- * que soient les moyens activés dans le back-office. Les clés sont celles que
- * `brandMarksFor` reconnaît, pour obtenir les mêmes logos que la liste pilotée
- * en base : rien pour le virement, les trois cartes, le logotype PayPal.
+ * Liste figée du pied de page. Elle ne doit annoncer que des moyens réellement
+ * proposés à la caisse : afficher une carte ou PayPal qui n'y figurent pas
+ * serait une pratique commerciale trompeuse. Seul le virement est ouvert ; à
+ * compléter ici le jour où un autre moyen est activé dans /admin/payments.
  */
 const VITRINE = [
   { key: "banque", libelle: "vitrine.virement", icon: "landmark" },
-  { key: "carte-bancaire", libelle: "vitrine.carte", icon: "credit-card" },
-  { key: "paypal", libelle: "vitrine.paypal", icon: "wallet" },
 ] as const;
 
 interface PaymentMethodsBarProps {
