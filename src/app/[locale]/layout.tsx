@@ -7,7 +7,6 @@ import { CartProvider } from "@/components/cart/CartProvider";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { PaymentMethodsBar } from "@/components/PaymentMethodsBar";
 import { ExitIntentPopup } from "@/components/ExitIntentPopup";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { SmartsuppChat } from "@/components/SmartsuppChat";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { CodeSnippets } from "@/components/CodeSnippets";
@@ -50,10 +49,8 @@ export default async function LocaleLayout({
         {/* Popup de sortie : lit l'historique de consultation de la session,
             posé une seule fois pour toute la boutique. */}
         <ExitIntentPopup />
-        {/* Boutons de contact flottants : WhatsApp à gauche, chat Smartsupp à
-            droite. Smartsupp ne s'affiche que si sa clé d'environnement est
-            renseignée. */}
-        <WhatsAppButton />
+        {/* Chat Smartsupp en bas à droite. Il ne s'affiche que si sa clé
+            d'environnement est renseignée. */}
         <SmartsuppChat />
         {/* Recueille le consentement avant tout chargement automatique du
             chat — voir SmartsuppLauncher pour la raison. */}
