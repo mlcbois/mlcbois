@@ -201,7 +201,6 @@ export const enLegalPages: LegalPageMap = {
         heading: "Recipients",
         body: "Your data is disclosed only to recipients necessary for performing the contract:",
         list: [
-          "The carrier, for transport and scheduling",
           "The payment provider, for collection",
           "Our accountant and the tax authorities, under statutory obligations",
           "The site host, as a processor within the meaning of article 28 GDPR",
@@ -318,7 +317,12 @@ export const enLegalPages: LegalPageMap = {
     sections: [
       {
         heading: "Delivery area",
-        body: "We deliver within metropolitan France and to selected towns in Belgium.\n\nDepending on your address, we either deliver ourselves on our own trailer or hand the pallet to a partner freight carrier. The method used is confirmed to you after you order. If your address cannot be served, we tell you before any preparation and refund you in full.",
+        body: "We deliver ourselves, on our own trailer, anywhere in metropolitan France and to selected towns in Belgium. For an address in Belgium we confirm coverage and lead time before any preparation; if your town is not served, the order is refunded in full.\n\nOur rounds within France are organised in three zones:",
+        list: [
+          "Zone A — Paris and inner suburbs (75, 92, 93, 94): delivery within 48 hours",
+          "Zone B — outer Île-de-France, Oise and Eure-et-Loir (77, 78, 91, 95, 60, 28): delivery within 3 to 5 working days",
+          "Zone C — rest of France: delivery within 3 to 5 working days",
+        ],
       },
       {
         heading: "Rates",
@@ -334,11 +338,11 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Booking a slot",
-        body: "When we deliver ourselves, we call the day before to agree a two-hour window: you do not have to keep a whole day free.\n\nWhen delivery is entrusted to a carrier, the carrier contacts you directly, following its own procedures.",
+        body: "We call the day before delivery to give a two-hour window: you do not have to keep a whole day free.",
       },
       {
         heading: "Unloading",
-        body: "Kerbside or driveway unloading is included in the price, provided a 7.5-tonne vehicle can access and manoeuvre. Tell us about any narrow access, low gate, enclosed courtyard or parking restriction when ordering: we will adapt the vehicle.\n\nWhen shipped by carrier, the pallet is left as close to the address as the carrier can manage, with no handling on our part.",
+        body: "Kerbside or driveway unloading is included in the price, provided a 7.5-tonne vehicle can access and manoeuvre. Tell us about any narrow access, low gate, enclosed courtyard or parking restriction when ordering: we will adapt the vehicle.",
       },
       {
         heading: "Receiving the goods",
@@ -486,11 +490,11 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Do you deliver outside France?",
-        body: "We deliver anywhere in France, as well as to selected towns in Belgium.\n\nDepending on your address, we either deliver ourselves on our own trailer or hand the pallet to a partner freight carrier, in which case the service is the carrier's. Either way, you are told before we come.",
+        body: "Yes: we deliver ourselves, on our own trailer, anywhere in France and to selected towns in Belgium. For a Belgian address we confirm coverage before any preparation. Either way, you are told the day before we come.",
       },
       {
         heading: "Can I choose the delivery date?",
-        body: "Yes. You give a preferred date when ordering and we call the day before to confirm a two-hour window. You do not have to keep your whole day free.\n\nWhere delivery is handled by a freight carrier, they make contact directly, following their own procedures.",
+        body: "Yes. You give a preferred date when ordering and we call the day before to confirm a two-hour window. You do not have to keep your whole day free.",
       },
       {
         heading: "Where is the wood left, and what if access is difficult?",
@@ -529,7 +533,7 @@ export const enLegalPages: LegalPageMap = {
       },
       {
         heading: "Our own logistics",
-        body: "We deliver throughout France and to selected towns in Belgium, in two clearly distinct ways.\n\nWhere your address is on our rounds, we deliver ourselves, with our own trailer. No delivery notification card, no pallet sitting three days in a depot. We call the day before and give a two-hour window.\n\nOtherwise we ship on pallets by freight carrier: the service is then the carrier's, and we say so rather than let anyone assume otherwise.",
+        body: "We deliver ourselves, on our own trailer, throughout France and to selected towns in Belgium. No delivery notification card, no pallet sitting three days in a carrier's depot: our own team loads, delivers and unloads.\n\nWe call the day before and give a two-hour window.",
       },
       {
         heading: "Where the wood comes from",

@@ -681,7 +681,7 @@
   "lieferung": {
     "eyebrow": "Delivery",
     "titel": "From the depot to your driveway",
-    "einleitung": "We deliver anywhere in France and to selected towns in Belgium. In France on our own trailer, elsewhere on a pallet by freight carrier — either way you are told before we come.",
+    "einleitung": "We deliver ourselves, on our own trailer, anywhere in France and to selected towns in Belgium. You are told the day before we come.",
     "schritte": {
       "bestellung": {
         "titel": "Order",
@@ -713,10 +713,10 @@
       },
       "c": {
         "name": "Zone C",
-        "gebiet": "Rest of France, by freight carrier"
+        "gebiet": "Rest of France, within 3 to 5 working days"
       }
     },
-    "freiHinweis": "From 6 loose m³ delivery is free in zones A and B. Zone C covers the rest of the country: it ships on a pallet by freight carrier, who does not unload."
+    "freiHinweis": "Standard delivery is free in every zone, with no minimum order. We deliver and unload ourselves, zone C included."
   },
   "recherche": {
     "metaTitle": "Results for “{query}” | MLC Bois",
@@ -748,7 +748,7 @@
       },
       "livraison": {
         "frage": "How much does delivery cost, and how long does it take?",
-        "antwort": "Standard delivery is free, with no minimum order, within 3 to 5 working days. Express delivery costs €60 and arrives within 24 to 48 hours. We deliver anywhere in France and to selected towns in Belgium: in France on our own trailer, elsewhere on a pallet by freight carrier. Either way, you are told before we come."
+        "antwort": "Standard delivery is free, with no minimum order, within 3 to 5 working days. Express delivery costs €60 and arrives within 24 to 48 hours. We deliver ourselves, on our own trailer, anywhere in France and to selected towns in Belgium, and tell you the day before we come."
       },
       "abladen": {
         "frage": "Where exactly is the wood left?",

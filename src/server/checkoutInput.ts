@@ -64,8 +64,8 @@ export interface CheckoutInput {
 }
 
 /**
- * Pays livrés — la France, livrée par notre propre remorque, et la Belgique,
- * livrée par transporteur. La même liste alimente le sélecteur de pays.
+ * Pays livrés — la France et certaines villes de Belgique, livrées par notre
+ * propre remorque. La même liste alimente le sélecteur de pays.
  */
 export const SUPPORTED_COUNTRIES = COUNTRY_CODES;
 

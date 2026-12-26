@@ -8,11 +8,11 @@
 /**
  * Codes ISO 3166-1 alpha-2 des pays réellement livrés.
  *
- * La boutique livre elle-même la France métropolitaine à sa remorque, et fait
- * appel à un transporteur pour certaines villes de Belgique — voir la page
+ * La boutique livre elle-même, à sa remorque, la France métropolitaine et
+ * certaines villes de Belgique — voir la page
  * « Livraison » et les CGV. Proposer d'autres pays dans le sélecteur reviendrait
- * à laisser une commande partir vers une destination qu'aucun des deux circuits
- * ne dessert.
+ * à laisser une commande partir vers une destination que nos tournées
+ * ne desservent pas.
  */
 export const COUNTRY_CODES = ["BE", "FR"] as const;
 

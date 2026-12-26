@@ -681,7 +681,7 @@
   "lieferung": {
     "eyebrow": "Livraison",
     "titel": "Du dépôt jusque devant chez vous",
-    "einleitung": "Nous livrons partout en France et dans certaines villes de Belgique. En France avec notre propre remorque, ailleurs sur palette par transporteur — dans les deux cas vous êtes prévenu avant le passage.",
+    "einleitung": "Nous livrons nous-mêmes, avec notre propre remorque, partout en France et dans certaines villes de Belgique. Vous êtes prévenu la veille du passage.",
     "schritte": {
       "bestellung": {
         "titel": "Commande",
@@ -713,10 +713,10 @@
       },
       "c": {
         "name": "Zone C",
-        "gebiet": "Reste de la France, par transporteur"
+        "gebiet": "Reste de la France, sous 3 à 5 jours ouvrés"
       }
     },
-    "freiHinweis": "À partir de 6 MAP, la livraison est offerte en zones A et B. La zone C couvre le reste du pays : elle part sur palette par transporteur, qui n'assure pas le déchargement."
+    "freiHinweis": "La livraison standard est offerte dans toutes les zones, sans minimum de commande. Nous livrons et déchargeons nous-mêmes, y compris en zone C."
   },
   "recherche": {
     "metaTitle": "Résultats pour « {query} » | MLC Bois",
@@ -748,7 +748,7 @@
       },
       "livraison": {
         "frage": "Combien coûte la livraison et sous quel délai ?",
-        "antwort": "La livraison standard est offerte, sans minimum de commande, sous 3 à 5 jours ouvrés. La livraison express est facturée 60 € et intervient sous 24 à 48 heures. Nous livrons partout en France et dans certaines villes de Belgique : en France avec notre propre remorque, ailleurs sur palette par transporteur. Dans les deux cas, vous êtes prévenu avant le passage."
+        "antwort": "La livraison standard est offerte, sans minimum de commande, sous 3 à 5 jours ouvrés. La livraison express est facturée 60 € et intervient sous 24 à 48 heures. Nous livrons nous-mêmes, avec notre propre remorque, partout en France et dans certaines villes de Belgique, et vous prévenons la veille du passage."
       },
       "abladen": {
         "frage": "Où le bois est-il déposé exactement ?",

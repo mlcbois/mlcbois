@@ -243,7 +243,6 @@ export const frLegalPages: LegalPageMap = {
         heading: "Destinataires des données",
         body: "Vos données ne sont transmises qu'aux destinataires nécessaires à l'exécution du contrat :",
         list: [
-          "Transporteur, pour l'acheminement et la prise de rendez-vous",
           "Prestataire de paiement, pour l'encaissement",
           "Expert-comptable et administration fiscale, au titre des obligations légales",
           "Hébergeur du site, en qualité de sous-traitant au sens de l'article 28 du RGPD",
@@ -360,7 +359,12 @@ export const frLegalPages: LegalPageMap = {
     sections: [
       {
         heading: "Zone de livraison",
-        body: "Nous livrons en France métropolitaine et dans certaines villes de Belgique.\n\nSelon votre adresse, nous livrons nous-mêmes avec notre remorque ou confions la palette à un transporteur partenaire. Le mode retenu vous est confirmé après la commande. Si votre adresse ne peut pas être desservie, nous vous en informons avant toute préparation et vous remboursons intégralement.",
+        body: "Nous livrons nous-mêmes, avec notre propre remorque, partout en France métropolitaine et dans certaines villes de Belgique. Pour une adresse en Belgique, nous vous confirmons la desserte et le délai avant toute préparation ; si votre ville n'est pas desservie, la commande vous est intégralement remboursée.\n\nTrois zones structurent nos tournées en France :",
+        list: [
+          "Zone A — Paris et petite couronne (75, 92, 93, 94) : livraison sous 48 heures",
+          "Zone B — grande couronne, Oise et Eure-et-Loir (77, 78, 91, 95, 60, 28) : livraison sous 3 à 5 jours ouvrés",
+          "Zone C — reste de la France : livraison sous 3 à 5 jours ouvrés",
+        ],
       },
       {
         heading: "Tarifs",
@@ -376,11 +380,11 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Prise de rendez-vous",
-        body: "Lorsque nous livrons nous-mêmes, nous vous appelons la veille pour convenir d'un créneau de deux heures : vous n'avez pas à bloquer votre journée.\n\nLorsque la livraison est confiée à un transporteur, celui-ci prend contact avec vous selon ses propres procédures.",
+        body: "Nous vous appelons la veille de la livraison pour annoncer un créneau de deux heures : vous n'avez pas à bloquer votre journée.",
       },
       {
         heading: "Déchargement",
-        body: "Le déchargement en bord de voirie ou dans l'allée est compris dans le prix, à condition qu'un véhicule de 7,5 tonnes puisse accéder et manœuvrer. Signalez tout accès étroit, portail bas, cour fermée ou stationnement contraint au moment de la commande : nous adaptons le véhicule.\n\nEn cas d'expédition par transporteur, la palette est déposée au plus près du domicile, sans manutention de notre part.",
+        body: "Le déchargement en bord de voirie ou dans l'allée est compris dans le prix, à condition qu'un véhicule de 7,5 tonnes puisse accéder et manœuvrer. Signalez tout accès étroit, portail bas, cour fermée ou stationnement contraint au moment de la commande : nous adaptons le véhicule.",
       },
       {
         heading: "Réception de la marchandise",
@@ -528,11 +532,11 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Livrez-vous en dehors de la France ?",
-        body: "Nous livrons partout en France, ainsi que dans certaines villes de Belgique.\n\nSelon votre adresse, nous livrons nous-mêmes avec notre remorque ou confions la palette à un transporteur partenaire : le service est alors celui du transporteur. Dans les deux cas, vous êtes prévenu avant le passage.",
+        body: "Oui : nous livrons nous-mêmes, avec notre propre remorque, partout en France ainsi que dans certaines villes de Belgique. Pour une adresse belge, nous vous confirmons la desserte avant toute préparation. Dans tous les cas, vous êtes prévenu la veille du passage.",
       },
       {
         heading: "Peut-on choisir la date de livraison ?",
-        body: "Oui. Vous indiquez une date souhaitée à la commande et nous appelons la veille pour confirmer un créneau de deux heures. Vous n'avez pas à bloquer votre journée.\n\nPour les livraisons confiées à un transporteur, celui-ci prend contact directement, selon ses propres procédures.",
+        body: "Oui. Vous indiquez une date souhaitée à la commande et nous appelons la veille pour confirmer un créneau de deux heures. Vous n'avez pas à bloquer votre journée.",
       },
       {
         heading: "Où le bois est-il déposé, et si l'accès est difficile ?",
@@ -571,7 +575,7 @@ export const frLegalPages: LegalPageMap = {
       },
       {
         heading: "Notre propre logistique",
-        body: "Nous livrons dans toute la France et dans certaines villes de Belgique, selon deux modes que nous distinguons clairement.\n\nLorsque votre adresse est sur nos tournées, nous livrons nous-mêmes avec notre remorque. Pas d'avis de passage, pas de palette qui attend trois jours en dépôt. Nous appelons la veille et annonçons un créneau de deux heures.\n\nSinon, nous expédions sur palette par transporteur : le service est alors celui du transporteur, et nous le disons plutôt que de le laisser croire.",
+        body: "Nous livrons nous-mêmes, avec notre propre remorque, partout en France et dans certaines villes de Belgique. Pas d'avis de passage, pas de palette qui attend trois jours dans un dépôt de transporteur : c'est notre équipe qui charge, livre et décharge.\n\nNous appelons la veille et annonçons un créneau de deux heures.",
       },
       {
         heading: "Origine du bois",
