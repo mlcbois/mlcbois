@@ -30,6 +30,15 @@ type PageParams = Promise<{ locale: string; slug: string }>;
 // en cache jusqu'à la prochaine publication (revalidatePath côté administration).
 export const dynamicParams = true;
 
+/**
+ * Adresse qui ne correspond à aucun article, prégénérée (en 404) quand aucun
+ * article n'est publié. Une liste vide change le mode de rendu des adresses
+ * inconnues : la page 404 est alors produite en génération statique, et le
+ * layout racine, qui lit la langue dans les en-têtes, fait échouer le rendu
+ * avec une erreur 500 au lieu d'une 404.
+ */
+const PLACEHOLDER_SLUG = "aucun-article";
+
 export async function generateStaticParams() {
   const params: { locale: string; slug: string }[] = [];
   for (const locale of BLOG_LOCALES) {
@@ -37,7 +46,7 @@ export async function generateStaticParams() {
       params.push({ locale, slug: article.slug });
     }
   }
-  return params;
+  return params.length > 0 ? params : [{ locale: "fr", slug: PLACEHOLDER_SLUG }];
 }
 
 /**
