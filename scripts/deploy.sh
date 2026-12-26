@@ -4,6 +4,10 @@
 #
 #   bash scripts/deploy.sh            déploie
 #   bash scripts/deploy.sh --simuler  affiche ce qui serait envoyé, sans rien changer
+#   bash scripts/deploy.sh --reconstruire
+#                                     refait le build même sans nouveau commit :
+#                                     après un changement de .env.local sur le
+#                                     serveur (les NEXT_PUBLIC_ sont figées au build)
 #
 # Principe : le serveur (~/mlcbois) n'est pas un dépôt git. Il retient dans
 # .deployed-commit le dernier commit déployé ; le script n'envoie que les
@@ -24,8 +28,9 @@ set -euo pipefail
 SSH_HOST="o2switch"
 SITE_URL="https://mlc-bois.com"
 BRANCH="main"
-SIMULER=0
+SIMULER=0; RECONSTRUIRE=0
 [ "${1:-}" = "--simuler" ] && SIMULER=1
+[ "${1:-}" = "--reconstruire" ] && RECONSTRUIRE=1
 
 rouge() { printf '\033[31m%s\033[0m\n' "$*"; }
 vert() { printf '\033[32m%s\033[0m\n' "$*"; }
@@ -62,7 +67,7 @@ if [ "$DEPLOYED" = "AUCUN" ] || ! git cat-file -e "$DEPLOYED^{commit}" 2>/dev/nu
   echo "Comparez le serveur au dépôt avant d'écrire ~/mlcbois/.deployed-commit à la main."
   exit 1
 fi
-if [ "$DEPLOYED" = "$COMMIT" ]; then
+if [ "$DEPLOYED" = "$COMMIT" ] && [ $RECONSTRUIRE = 0 ]; then
   vert "Le site est déjà à jour ($(git log --oneline -1 "$COMMIT"))."; exit 0
 fi
 
