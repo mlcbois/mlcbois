@@ -29,6 +29,9 @@ describe("fourchette de livraison", () => {
     const window = deliveryWindow(3, 5, new Date("2026-12-27T10:00:00Z"));
     assert.equal(iso(window.from), "2026-12-30");
     assert.equal(iso(window.to), "2027-01-04");
+    const express = deliveryWindow(1, 2, new Date("2026-12-27T10:00:00Z"));
+    assert.equal(iso(express.from), "2026-12-28");
+    assert.equal(iso(express.to), "2026-12-29");
   });
 
   it("formate la date en toutes lettres", () => {
