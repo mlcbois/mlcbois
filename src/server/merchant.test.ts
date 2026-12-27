@@ -160,7 +160,7 @@ test("chaque variation devient une offre avec son prix, son lien et un groupe co
     ],
   );
   assert.ok(records[0].link.endsWith("/bois-de-chauffage/vrac/hetre-en-vrac?variante=v25"));
-  assert.equal(records[0].title, "MLC Bois Hêtre en vrac – 25 cm");
+  assert.equal(records[0].title, "Bois de chauffage hêtre en vrac, bûches de 25 cm – MLC Bois");
 });
 
 test("une essence est déclarée en matière, une longueur en taille", () => {
@@ -177,4 +177,26 @@ test("les identifiants d'offre des variations restent sous 50 caractères", () =
   );
   assert.ok(record.id.length <= 50, record.id);
   assert.ok(record.id.endsWith("-chene"));
+});
+
+test("palette de la boutique : essence après « Bois de chauffage », marque à la fin", () => {
+  const [record] = buildMerchantRecords(
+    produit({
+      name: "Bois de chauffage 25 cm, palette de 1,8 stères",
+      slug: "bois-de-chauffage-25cm-palette-1-8-steres",
+      variants: [{ id: "v1", label: "Hêtre", priceCents: 25500, oldPriceCents: null }],
+    }),
+  );
+  assert.equal(record.title, "Bois de chauffage hêtre 25 cm, palette de 1,8 stères – MLC Bois");
+});
+
+test("pas de prix au kilo pour le bois bûche de la boutique, au poids estimé", () => {
+  const [propre] = buildMerchantRecords(produit({ shippingWeightGrams: 480000 }));
+  assert.equal(propre.unitPricingMeasure, undefined);
+  assert.equal(propre.unitPricingBaseMeasure, undefined);
+  const [granules] = buildMerchantRecords(
+    produit({ brand: "COGRA", name: "Granulés COGRA, palette de 70 sacs de 15 kg (1 050 kg)", shippingWeightGrams: 1050000 }),
+  );
+  assert.equal(granules.unitPricingMeasure, "1050kg");
+  assert.equal(granules.unitPricingBaseMeasure, "1kg");
 });

@@ -309,6 +309,16 @@ export function formatUnitPricingMeasure(grams: number): string {
 /** Base de comparaison uniforme du catalogue : le prix au kilogramme. */
 export const MERCHANT_UNIT_PRICING_BASE_MEASURE = "1kg";
 
+/**
+ * Poids servant au prix unitaire, ou `undefined` s'il ne faut pas en déclarer :
+ * jamais pour le bois bûche de la boutique, dont le poids est estimé.
+ */
+function unitPricingWeightGrams(product: MerchantProduct): number | undefined {
+  if (isOwnBrand(product)) return undefined;
+  const grams = product.shippingWeightGrams;
+  return grams && grams > 0 ? grams : undefined;
+}
+
 function parseBullets(raw: string): string[] {
   try {
     const parsed = JSON.parse(raw) as unknown;
@@ -367,12 +377,51 @@ export function merchantAdditionalImageUrls(product: MerchantProduct): string[] 
   }
 }
 
+/** Le nom désigne-t-il déjà le combustible (« Bois de chauffage… », « Granulés… ») ? */
+const NOMME_LE_COMBUSTIBLE = /bois|b[uû]che|granul|briquette/i;
+
+/** Produit vendu sous la marque de la boutique : bois préparé par MLC Bois. */
+function isOwnBrand(product: Pick<MerchantProduct, "brand">): boolean {
+  return product.brand.trim().toLowerCase() === SHOP_NAME.toLowerCase();
+}
+
 /**
- * Titre du flux — doit correspondre au titre affiché sur la page produit.
- * La marque n'est pas répétée quand le nom la contient déjà.
+ * Titre de l'offre, éventuellement pour une variation.
+ *
+ * Marques tierces : marque + nom, sans répéter la marque, puis « – variation ».
+ *
+ * Bois de la boutique : le titre commence par le terme recherché, « Bois de
+ * chauffage », et la marque passe à la fin. On évite ainsi « MLC Bois Bois de
+ * chauffage… » et « MLC Bois Hêtre en vrac », qui ne disait pas ce qu'est le
+ * produit. L'essence d'une variation s'insère après « Bois de chauffage », une
+ * longueur devient « bûches de 25 cm » :
+ *   « Bois de chauffage hêtre 25 cm, palette de 1,8 stères – MLC Bois »
+ *   « Bois de chauffage hêtre en vrac, bûches de 25 cm – MLC Bois »
  */
-export function merchantTitle(product: MerchantProduct): string {
-  return plainText(productDisplayTitle(product.brand, product.name)).slice(0, 150);
+export function merchantTitle(product: MerchantProduct, variantLabel?: string): string {
+  const label = variantLabel ? plainText(variantLabel) : "";
+
+  if (!isOwnBrand(product)) {
+    const base = plainText(productDisplayTitle(product.brand, product.name));
+    return label ? `${base.slice(0, 150 - label.length - 3)} – ${label}` : base.slice(0, 150);
+  }
+
+  let base = plainText(product.name);
+  if (!NOMME_LE_COMBUSTIBLE.test(base)) {
+    base = `Bois de chauffage ${base.charAt(0).toLowerCase()}${base.slice(1)}`;
+  }
+  if (label) {
+    const essence = variantAttribute(label).material !== undefined;
+    if (essence && /^bois de chauffage/i.test(base)) {
+      base = base.replace(/^(bois de chauffage)/i, `$1 ${label.toLowerCase()}`);
+    } else if (/\d\s*cm$/i.test(label)) {
+      base = `${base}, bûches de ${label}`;
+    } else {
+      base = `${base} – ${label}`;
+    }
+  }
+  const suffix = ` – ${SHOP_NAME}`;
+  return `${base.slice(0, 150 - suffix.length)}${suffix}`;
 }
 
 /**
@@ -580,14 +629,16 @@ export function buildMerchantRecord(product: MerchantProduct): MerchantRecord {
     salePriceEffectiveDate: onSale
       ? salePriceWindow(priceCuttingPromotion(product))
       : undefined,
-    unitPricingMeasure:
-      product.shippingWeightGrams && product.shippingWeightGrams > 0
-        ? formatUnitPricingMeasure(product.shippingWeightGrams)
-        : undefined,
-    unitPricingBaseMeasure:
-      product.shippingWeightGrams && product.shippingWeightGrams > 0
-        ? MERCHANT_UNIT_PRICING_BASE_MEASURE
-        : undefined,
+    // Prix au kilo seulement quand le poids est exact (sacs de granulés, palette
+    // de bûches compressées pesée). Le bois bûche de la boutique se vend au stère
+    // et son poids n'est qu'une estimation (« environ 480 kg ») : Google
+    // afficherait un prix au kilo faux.
+    unitPricingMeasure: unitPricingWeightGrams(product)
+      ? formatUnitPricingMeasure(unitPricingWeightGrams(product) as number)
+      : undefined,
+    unitPricingBaseMeasure: unitPricingWeightGrams(product)
+      ? MERCHANT_UNIT_PRICING_BASE_MEASURE
+      : undefined,
     brand: product.brand.slice(0, 70),
     gtin,
     mpn: mpn?.slice(0, 70),
@@ -684,7 +735,7 @@ export function buildMerchantVariantRecord(
   return {
     ...base,
     id: merchantVariantOfferId(product, variant),
-    title: `${merchantTitle(product).slice(0, 150 - label.length - 3)} – ${label}`,
+    title: merchantTitle(product, label),
     link: merchantVariantUrl(product, variant),
     itemGroupId: merchantOfferId(product),
     ...variantAttribute(variant.label),

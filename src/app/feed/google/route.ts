@@ -132,7 +132,7 @@ export async function GET(): Promise<Response> {
     tag("link", base, "  ") +
     tag(
       "description",
-      "Flux produits complet pour Google Merchant Center : bois de chauffage, bûches densifiées, granulés et allume-feu.",
+      "Flux produits complet pour Google Merchant Center : bois de chauffage en vrac et sur palette, granulés de bois et bûches compressées.",
       "  ",
     ) +
     tag("language", MERCHANT_LANGUAGE, "  ");
