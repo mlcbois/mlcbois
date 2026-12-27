@@ -5,10 +5,10 @@ import {
   MERCHANT_SHIPPING,
   SHOP_NAME,
   buildMerchantRecord,
+  buildMerchantVariantRecord,
   getMerchantProductBySlug,
-  merchantEffectivePriceCents,
   merchantProductType,
-  merchantReferencePriceCents,
+  type MerchantRecord,
 } from "@/server/merchant";
 import { COUNTRY_CODES } from "@/lib/countries";
 import type { Product } from "@/types/home";
@@ -72,38 +72,37 @@ function gtinProperties(gtin: string | undefined): Record<string, JsonLdValue | 
   return { [key]: gtin, gtin };
 }
 
-export async function ProductJsonLd({ product }: ProductJsonLdProps) {
-  if (!product.slug) return null;
+/** Prix d'un enregistrement en euros, au format « 117.00 ». */
+function euros(feedPrice: string): string {
+  return feedPrice.split(" ")[0];
+}
 
-  const row = await getMerchantProductBySlug(product.slug);
-  if (!row) return null;
-
-  const record = buildMerchantRecord(row);
-  // Prix et prix barré viennent des mêmes fonctions que le flux : une campagne
-  // en cours déplace les deux d'un bloc, et le balisage ne peut pas annoncer un
-  // montant que le bloc d'achat ne montre pas.
-  const currentPriceCents = merchantEffectivePriceCents(row);
-  const referencePriceCents = merchantReferencePriceCents(row);
-  const onSale = referencePriceCents > currentPriceCents;
-  // L'ancien prix devient un StrikethroughPrice, comme le demande Google.
-  const currentPrice = (currentPriceCents / 100).toFixed(2);
+/**
+ * Offre schema.org construite à partir d'un enregistrement du flux : prix, prix
+ * barré, disponibilité et livraison ne peuvent pas diverger du flux Merchant.
+ */
+function offerFor(record: MerchantRecord): Record<string, JsonLdValue | undefined> {
+  // En promotion, le flux porte le prix barré dans price et le prix payé dans
+  // sale_price ; schema.org veut l'inverse : price = prix payé, l'ancien prix
+  // devenant un StrikethroughPrice, comme le demande Google.
+  const paid = record.salePrice ?? record.price;
 
   const offer: Record<string, JsonLdValue | undefined> = {
     "@type": "Offer",
     url: record.link,
     priceCurrency: MERCHANT_CURRENCY,
-    price: currentPrice,
+    price: euros(paid),
     priceValidUntil: record.priceValidUntil,
     availability: AVAILABILITY_URL[record.availability],
     itemCondition: CONDITION_URL[record.condition],
     seller: { "@type": "Organization", name: SHOP_NAME },
   };
 
-  if (onSale) {
+  if (record.salePrice) {
     offer.priceSpecification = {
       "@type": "UnitPriceSpecification",
       priceType: "https://schema.org/StrikethroughPrice",
-      price: (referencePriceCents / 100).toFixed(2),
+      price: euros(record.price),
       priceCurrency: MERCHANT_CURRENCY,
     };
   }
@@ -143,8 +142,20 @@ export async function ProductJsonLd({ product }: ProductJsonLdProps) {
     applicableCountry: [...SHIPPING_DESTINATION_COUNTRIES],
     returnPolicyCategory: MERCHANT_RETURN_POLICY.category,
     merchantReturnDays: MERCHANT_RETURN_POLICY.days,
-    returnMethod: MERCHANT_RETURN_POLICY.method,
+    returnFees: MERCHANT_RETURN_POLICY.fees,
   };
+
+  return offer;
+}
+
+export async function ProductJsonLd({ product }: ProductJsonLdProps) {
+  if (!product.slug) return null;
+
+  const row = await getMerchantProductBySlug(product.slug);
+  if (!row) return null;
+
+  const record = buildMerchantRecord(row);
+  const variants = row.variants ?? [];
 
   const data: Record<string, JsonLdValue | undefined> = {
     "@context": "https://schema.org",
@@ -159,8 +170,29 @@ export async function ProductJsonLd({ product }: ProductJsonLdProps) {
     brand: { "@type": "Brand", name: row.brand },
     category: merchantProductType(row),
     url: record.link,
-    offers: offer,
   };
+
+  if (variants.length === 0) {
+    data.offers = offerFor(record);
+  } else {
+    // Produit à variations : un ProductGroup dont chaque variation porte son
+    // propre prix et son URL de présélection — les mêmes que les offres du flux.
+    const variantRecords = variants.map((variant) => buildMerchantVariantRecord(row, variant));
+    data["@type"] = "ProductGroup";
+    data.productGroupID = variantRecords[0].itemGroupId;
+    data.variesBy = variantRecords[0].size ? "https://schema.org/size" : "https://schema.org/material";
+    data.hasVariant = variantRecords.map((variantRecord) => ({
+      "@type": "Product",
+      name: variantRecord.title,
+      sku: variantRecord.id,
+      url: variantRecord.link,
+      image: variantRecord.imageLink ? [variantRecord.imageLink] : undefined,
+      size: variantRecord.size,
+      material: variantRecord.material,
+      inProductGroupWithID: variantRecord.itemGroupId,
+      offers: offerFor(variantRecord),
+    }));
+  }
 
   // La note n'est publiée que lorsqu'elle repose sur de vrais avis affichés sur la
   // page : Google interdit les notes agrégées sans avis correspondants.

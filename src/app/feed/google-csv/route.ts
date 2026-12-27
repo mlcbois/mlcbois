@@ -1,5 +1,5 @@
 import {
-  buildMerchantRecord,
+  buildMerchantRecords,
   loadMerchantProducts,
   type MerchantRecord,
 } from "@/server/merchant";
@@ -20,6 +20,7 @@ export const dynamic = "force-dynamic";
  */
 const COLUMNS = [
   "id",
+  "item_group_id",
   "title",
   "description",
   "link",
@@ -40,6 +41,9 @@ const COLUMNS = [
   "product_type",
   "adult",
   "is_bundle",
+  "multipack",
+  "size",
+  "material",
   "certification(certification_authority:certification_name:certification_code)",
   "age_group",
   "gender",
@@ -90,6 +94,7 @@ function row(record: MerchantRecord): string {
 
   const values: (string | number | undefined)[] = [
     record.id,
+    record.itemGroupId,
     record.title,
     record.description,
     record.link,
@@ -111,6 +116,9 @@ function row(record: MerchantRecord): string {
     record.productType,
     record.adult,
     record.isBundle,
+    record.multipack,
+    record.size,
+    record.material,
     certification,
     record.ageGroup,
     record.gender,
@@ -132,7 +140,7 @@ export async function GET(): Promise<Response> {
   ]);
   const lines = [
     COLUMNS.join("\t"),
-    ...filterForFeed(products, selection).map((product) => row(buildMerchantRecord(product))),
+    ...filterForFeed(products, selection).flatMap((product) => buildMerchantRecords(product).map(row)),
   ];
 
   return new Response(`${lines.join("\n")}\n`, {

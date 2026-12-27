@@ -10,6 +10,9 @@ import {
   GOOGLE_CATEGORY_BY_SLUG,
 } from "@/lib/googleTaxonomy";
 import { isValidGtin } from "@/lib/gtin";
+import { productDisplayTitle } from "@/lib/productTitle";
+import { slugify } from "@/lib/slugify";
+import { discountedVariantCents } from "@/lib/variantPricing";
 
 export { GOOGLE_CATEGORY_BY_SLUG, googleCategoryPath } from "@/lib/googleTaxonomy";
 export type { GoogleCategory } from "@/lib/googleTaxonomy";
@@ -85,19 +88,23 @@ export const MERCHANT_SHIPPING = {
 } as const;
 
 /**
- * Politique de retour annoncée (14 jours de rétractation, art. L221-18 du Code
- * de la consommation).
- * Quatorze jours correspondent au délai légal de rétractation : la boutique
- * n'accorde pas de délai contractuel au-delà.
- * `returnFees` n'est volontairement pas renseigné : le site ne précise pas qui
- * supporte les frais de retour, et Google refuse les informations inexactes.
+ * Politique de retour annoncée : 14 jours de rétractation (art. L221-18 du Code
+ * de la consommation), sans délai contractuel au-delà.
+ *
+ * Les frais de renvoi sont à la charge du client (pages « Droit de
+ * rétractation » et « Retours & réclamations »), d'où `returnFees`.
+ *
+ * Aucune méthode de retour n'est déclarée : schema.org ne connaît que le
+ * renvoi postal, le magasin ou la borne, et une palette d'une tonne ne part pas
+ * par la poste — la page de rétractation le dit et chiffre le retour entre 90 €
+ * et 180 € par palette. Annoncer « ReturnByMail » serait inexact.
  */
 export const MERCHANT_RETURN_POLICY = {
   country: MERCHANT_COUNTRY,
   days: 14,
   /** Valeur schema.org attendue par Google. */
   category: "https://schema.org/MerchantReturnFiniteReturnWindow",
-  method: "https://schema.org/ReturnByMail",
+  fees: "https://schema.org/ReturnFeesCustomerResponsibility",
 } as const;
 
 // ---- Forme des données lues en base ----
@@ -132,6 +139,11 @@ export interface MerchantProduct {
     group: { slug: string; label: string };
   };
   /**
+   * Variations actives (volume, longueur, essence), dans l'ordre d'affichage.
+   * Vide ou absent pour un produit simple.
+   */
+  variants?: MerchantVariant[];
+  /**
    * Promotion de campagne active, attachée au chargement.
    *
    * Elle n'est pas relue au moment de composer l'enregistrement : le flux XML,
@@ -139,6 +151,14 @@ export interface MerchantProduct {
    * de façon synchrone, et un prix promotionnel doit sortir identique des trois.
    */
   promotion?: ProductPromotion;
+}
+
+/** Variation telle que le flux la consomme. */
+export interface MerchantVariant {
+  id: string;
+  label: string;
+  priceCents: number;
+  oldPriceCents: number | null;
 }
 
 const merchantSelect = {
@@ -171,6 +191,11 @@ const merchantSelect = {
       image: true,
       group: { select: { slug: true, label: true } },
     },
+  },
+  variants: {
+    where: { active: true },
+    orderBy: { position: "asc" },
+    select: { id: true, label: true, priceCents: true, oldPriceCents: true },
   },
 } as const;
 
@@ -342,9 +367,25 @@ export function merchantAdditionalImageUrls(product: MerchantProduct): string[] 
   }
 }
 
-/** Titre du flux — doit correspondre au titre affiché sur la page produit. */
+/**
+ * Titre du flux — doit correspondre au titre affiché sur la page produit.
+ * La marque n'est pas répétée quand le nom la contient déjà.
+ */
 export function merchantTitle(product: MerchantProduct): string {
-  return plainText(`${product.brand} ${product.name}`).slice(0, 150);
+  return plainText(productDisplayTitle(product.brand, product.name)).slice(0, 150);
+}
+
+/**
+ * Nombre d'unités identiques d'un lot composé par la boutique (attribut Google
+ * `multipack`) : une palette de 66 sacs de granulés d'une marque tierce.
+ * Lu dans le nom (« palette de 66 sacs »), seule source fiable aujourd'hui ;
+ * jamais pour la marque de la boutique, dont la palette est l'unité vendue.
+ */
+export function merchantMultipack(product: MerchantProduct): number | undefined {
+  if (product.brand.trim().toLowerCase() === SHOP_NAME.toLowerCase()) return undefined;
+  const match = product.name.match(/(\d+)\s+sacs?\b/i);
+  const count = match ? Number(match[1]) : NaN;
+  return Number.isInteger(count) && count > 1 ? count : undefined;
 }
 
 /**
@@ -478,6 +519,14 @@ export interface MerchantRecord {
   customLabel1?: string;
   /** Prix valable jusqu'à cette date (ISO 8601), utile au balisage JSON-LD. */
   priceValidUntil: string;
+  /** Lot de N unités identiques composé par la boutique (palette de sacs). */
+  multipack?: number;
+  /** Identifiant commun aux variations d'un même produit (item_group_id). */
+  itemGroupId?: string;
+  /** Variation de longueur ou de volume (« 25 cm »). */
+  size?: string;
+  /** Variation d'essence (« Hêtre »). */
+  material?: string;
 }
 
 /**
@@ -566,7 +615,90 @@ export function buildMerchantRecord(product: MerchantProduct): MerchantRecord {
     customLabel0: product.category.group.label,
     customLabel1: onSale ? "Promotion" : undefined,
     priceValidUntil: priceValidUntil(priceCuttingPromotion(product)),
+    multipack: merchantMultipack(product),
   };
+}
+
+// ---- Variations ----
+//
+// Un produit à variations (Hêtre en vrac : 25 cm à 128 €, 33 cm à 125 €, 50 cm
+// à 117 €) ne peut pas partir en une seule offre : la page affiche « à partir
+// de » et Google y lit un prix qui ne correspond à aucune variation précise.
+// Chaque variation devient donc une offre à part, avec son prix, son lien
+// (?variante=…, qui la présélectionne sur la page) et un item_group_id commun.
+
+/** Paramètre d'URL qui présélectionne une variation sur la fiche produit. */
+export const VARIANT_QUERY_PARAM = "variante";
+
+/** Une longueur ou une quantité (« 25 cm », « 2 stères ») est une taille ; le reste, une essence. */
+const SIZE_LABEL = /\d\s*(cm|mm|m|kg|g|st|stères?|sacs?|l)\b/i;
+
+export function variantAttribute(label: string): { size?: string; material?: string } {
+  const clean = plainText(label);
+  return SIZE_LABEL.test(clean) ? { size: clean } : { material: clean };
+}
+
+/** URL de la fiche avec la variation présélectionnée. */
+export function merchantVariantUrl(product: MerchantProduct, variant: MerchantVariant): string {
+  return `${merchantProductUrl(product)}?${VARIANT_QUERY_PARAM}=${encodeURIComponent(variant.id)}`;
+}
+
+/** Identifiant d'offre d'une variation : slug + libellé, unique, 50 caractères au maximum. */
+export function merchantVariantOfferId(product: MerchantProduct, variant: MerchantVariant): string {
+  const suffix = (slugify(variant.label) || variant.id.slice(-8)).slice(0, 20);
+  const room = 50 - suffix.length - 1;
+  return `${product.slug.slice(0, room).replace(/-+$/, "")}-${suffix}`;
+}
+
+/**
+ * Produit vu au prix d'une variation. La promotion de campagne est ramenée à la
+ * variation par le même ratio que la boutique (`discountedVariantCents`) : le
+ * flux annonce ainsi exactement le montant affiché et facturé.
+ */
+function productAtVariant(product: MerchantProduct, variant: MerchantVariant): MerchantProduct {
+  const promotion = product.promotion;
+  const discounted = discountedVariantCents(variant.priceCents, promotion);
+  return {
+    ...product,
+    priceCents: variant.priceCents,
+    oldPriceCents: variant.oldPriceCents,
+    variants: [],
+    promotion: promotion
+      ? {
+          ...promotion,
+          basePriceCents: variant.priceCents,
+          priceCents: discounted,
+          savingCents: variant.priceCents - discounted,
+        }
+      : undefined,
+  };
+}
+
+/** Enregistrement d'une variation précise. */
+export function buildMerchantVariantRecord(
+  product: MerchantProduct,
+  variant: MerchantVariant,
+): MerchantRecord {
+  const base = buildMerchantRecord(productAtVariant(product, variant));
+  const label = plainText(variant.label);
+  return {
+    ...base,
+    id: merchantVariantOfferId(product, variant),
+    title: `${merchantTitle(product).slice(0, 150 - label.length - 3)} – ${label}`,
+    link: merchantVariantUrl(product, variant),
+    itemGroupId: merchantOfferId(product),
+    ...variantAttribute(variant.label),
+  };
+}
+
+/**
+ * Toutes les offres d'un produit : une par variation active, sinon une seule.
+ * C'est ce que consomment les flux XML et TSV.
+ */
+export function buildMerchantRecords(product: MerchantProduct): MerchantRecord[] {
+  const variants = product.variants ?? [];
+  if (variants.length === 0) return [buildMerchantRecord(product)];
+  return variants.map((variant) => buildMerchantVariantRecord(product, variant));
 }
 
 // ---- Contrôle de conformité ----
@@ -849,16 +981,17 @@ export interface MerchantOverview {
 export async function auditCatalog(): Promise<MerchantOverview> {
   const products = await loadMerchantProducts({ includeInactive: true });
 
-  // Les identifiants d'offre en double font refuser le flux entier.
+  // Les identifiants d'offre en double font refuser le flux entier. Un produit
+  // à variations émet une offre par variation : ce sont elles qu'on compte.
   const seen = new Map<string, number>();
+  const offerIds = (product: MerchantProduct) => buildMerchantRecords(product).map((r) => r.id);
   for (const product of products) {
-    const offerId = merchantOfferId(product);
-    seen.set(offerId, (seen.get(offerId) ?? 0) + 1);
+    for (const offerId of offerIds(product)) seen.set(offerId, (seen.get(offerId) ?? 0) + 1);
   }
 
   const audits = products.map((product) =>
     auditMerchantProduct(product, {
-      duplicateOfferId: (seen.get(merchantOfferId(product)) ?? 0) > 1,
+      duplicateOfferId: offerIds(product).some((offerId) => (seen.get(offerId) ?? 0) > 1),
     }),
   );
 

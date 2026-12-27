@@ -15,6 +15,7 @@ import { truncateForMeta } from "@/lib/metaDescription";
 import { getCategoryPage, listCategories } from "@/server/store";
 import { loadCatalogTranslations, localizeCategoryPage } from "@/server/localizedContent";
 import type { Locale } from "@/i18n/routing";
+import { productDisplayTitle } from "@/lib/productTitle";
 
 type CategoryPageParams = Promise<{ locale: Locale; group: string; category: string }>;
 
@@ -112,7 +113,7 @@ export default async function CategoryPage({ params }: { params: CategoryPagePar
       />
       <ItemListJsonLd
         items={data.products.map((product) => ({
-          name: `${product.brand} ${product.name}`,
+          name: productDisplayTitle(product.brand, product.name),
           href: product.href,
         }))}
       />

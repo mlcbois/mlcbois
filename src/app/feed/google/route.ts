@@ -1,7 +1,7 @@
 import {
   MERCHANT_LANGUAGE,
   SHOP_NAME,
-  buildMerchantRecord,
+  buildMerchantRecords,
   loadMerchantProducts,
   siteUrl,
   type MerchantRecord,
@@ -46,6 +46,7 @@ function itemXml(record: MerchantRecord): string {
 
   // ---- Attributs obligatoires ----
   parts.push(tag("g:id", record.id));
+  parts.push(tag("g:item_group_id", record.itemGroupId));
   parts.push(tag("title", record.title));
   parts.push(tag("description", record.description));
   parts.push(tag("link", record.link));
@@ -75,6 +76,10 @@ function itemXml(record: MerchantRecord): string {
   // ---- Attributs recommandés ----
   parts.push(tag("g:adult", record.adult));
   parts.push(tag("g:is_bundle", record.isBundle));
+  parts.push(tag("g:multipack", record.multipack));
+  // Attribut qui distingue les variations d'un même item_group_id
+  parts.push(tag("g:size", record.size));
+  parts.push(tag("g:material", record.material));
   if (record.certification) {
     parts.push("    <g:certification>\n");
     parts.push(tag("g:certification_authority", record.certification.authority, "      "));
@@ -118,7 +123,7 @@ export async function GET(): Promise<Response> {
     getMerchantSelection(),
   ]);
   const items = filterForFeed(products, selection)
-    .map((product) => itemXml(buildMerchantRecord(product)))
+    .flatMap((product) => buildMerchantRecords(product).map(itemXml))
     .join("");
   const base = siteUrl();
 

@@ -133,8 +133,33 @@ function poserAttributionSiAbsente(request: NextRequest, response: NextResponse)
   });
 }
 
+/**
+ * Adresse sans « www. » vers laquelle rediriger, ou null si l'hôte est déjà le
+ * bon. www.mlc-bois.com répondait en 200 avec le même contenu : un doublon
+ * complet du site, que Google peut indexer et que Merchant Center rapproche mal
+ * du domaine revendiqué. Une 301 regroupe tout sur un seul domaine.
+ *
+ * Les API restent hors de la redirection : un webhook de paiement déclaré sur
+ * www ne suivrait pas une 301 en conservant son POST.
+ */
+function urlSansWww(request: NextRequest): string | null {
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "")
+    .split(",")[0]
+    .trim()
+    .toLowerCase();
+  if (!host.startsWith("www.")) return null;
+  if (request.nextUrl.pathname.startsWith("/api")) return null;
+  const { pathname, search } = request.nextUrl;
+  return `https://${host.slice(4)}${pathname}${search}`;
+}
+
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  const canonique = urlSansWww(request);
+  if (canonique) {
+    return NextResponse.redirect(canonique, 301);
+  }
 
   if (
     maintenanceActive() &&

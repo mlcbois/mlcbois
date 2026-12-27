@@ -18,6 +18,7 @@ import { productLongText, productShortText } from "@/lib/productText";
 import { formatRating } from "@/lib/formatRating";
 import { alternatesFor, openGraphFor } from "@/lib/hreflang";
 import { truncateForMeta } from "@/lib/metaDescription";
+import { productDisplayTitle } from "@/lib/productTitle";
 import type { Locale } from "@/i18n/routing";
 
 type ProductPageParams = Promise<{
@@ -26,6 +27,9 @@ type ProductPageParams = Promise<{
   category: string;
   product: string;
 }>;
+
+/** `?variante=<id>` : lien d'une offre du flux Google, qui présélectionne la variation. */
+type ProductPageSearchParams = Promise<{ variante?: string | string[] }>;
 
 export const dynamicParams = true;
 
@@ -67,7 +71,7 @@ export async function generateMetadata({ params }: { params: ProductPageParams }
   if (!data) return {};
 
   const t = await getTranslations({ locale, namespace: "product" });
-  const title = t("metaTitle", { name: `${data.product.brand} ${data.product.name}` });
+  const title = t("metaTitle", { name: productDisplayTitle(data.product.brand, data.product.name) });
   const description = truncateForMeta(data.product.bullets.join(" · "));
   const href = `/${group}/${category}/${product}`;
 
@@ -79,8 +83,15 @@ export async function generateMetadata({ params }: { params: ProductPageParams }
   };
 }
 
-export default async function ProductPage({ params }: { params: ProductPageParams }) {
+export default async function ProductPage({
+  params,
+  searchParams,
+}: {
+  params: ProductPageParams;
+  searchParams: ProductPageSearchParams;
+}) {
   const { locale, group, category, product } = await params;
+  const { variante } = await searchParams;
   setRequestLocale(locale);
 
   const data = await loadLocalizedProduct(locale, group, category, product);
@@ -97,6 +108,13 @@ export default async function ProductPage({ params }: { params: ProductPageParam
 
   const shortText = productShortText(productData, categoryData.label, locale);
   const description = productLongText(productData, categoryData.label, locale);
+
+  // La variation demandée n'est retenue que si elle existe et reste active :
+  // un lien périmé retombe simplement sur la fiche sans présélection.
+  const requestedVariant = Array.isArray(variante) ? variante[0] : variante;
+  const initialVariantId = productData.variants?.some((v) => v.id === requestedVariant)
+    ? requestedVariant
+    : undefined;
 
   return (
     <>
@@ -154,7 +172,7 @@ export default async function ProductPage({ params }: { params: ProductPageParam
                 <p className="mt-3 text-sm leading-relaxed text-foreground/80">{shortText}</p>
               </div>
 
-              <ProductPurchaseBox product={productData} />
+              <ProductPurchaseBox product={productData} initialVariantId={initialVariantId} />
               <PaymentMethodsBar />
             </div>
           </div>

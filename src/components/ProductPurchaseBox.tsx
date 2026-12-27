@@ -9,15 +9,31 @@ import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { formatCents } from "@/lib/cart";
 import type { Product } from "@/types/home";
 
-export function ProductPurchaseBox({ product }: { product: Product }) {
+export function ProductPurchaseBox({
+  product,
+  initialVariantId,
+}: {
+  product: Product;
+  /** Variation présélectionnée par le lien (?variante=…), validée côté serveur. */
+  initialVariantId?: string;
+}) {
   const t = useTranslations("product");
   const inStock = product.inStock !== false;
 
   const variants = product.variants ?? [];
   const hasVariants = variants.length > 0;
-  const [selectedId, setSelectedId] = useState<string | undefined>(undefined);
+  const [selectedId, setSelectedId] = useState<string | undefined>(initialVariantId);
   const selected = variants.find((v) => v.id === selectedId);
   const displayPriceCents = selected?.priceCents ?? product.priceCents ?? 0;
+
+  // L'URL suit la variation choisie : elle reste partageable et correspond au
+  // lien que le flux Google donne pour cette variation.
+  function selectVariant(id: string) {
+    setSelectedId(id);
+    const url = new URL(window.location.href);
+    url.searchParams.set("variante", id);
+    window.history.replaceState(window.history.state, "", url);
+  }
 
   return (
     <div className="flex flex-col gap-4 rounded-sm border border-border p-4">
@@ -36,7 +52,7 @@ export function ProductPurchaseBox({ product }: { product: Product }) {
                 <li key={v.id}>
                   <button
                     type="button"
-                    onClick={() => setSelectedId(v.id)}
+                    onClick={() => selectVariant(v.id)}
                     aria-pressed={selectedId === v.id}
                     className={`flex w-full items-center justify-between rounded-sm border px-3 py-2 text-sm transition-colors ${
                       selectedId === v.id ? "border-primary bg-muted font-bold" : "border-border hover:bg-muted"
@@ -48,6 +64,11 @@ export function ProductPurchaseBox({ product }: { product: Product }) {
                 </li>
               ))}
             </ul>
+            {selected?.oldPriceCents && selected.oldPriceCents > selected.priceCents && (
+              <p className="text-sm text-muted-foreground">
+                {t("originalPrice")} <span className="line-through">{formatCents(selected.oldPriceCents)}</span>
+              </p>
+            )}
             {selected && <p className="text-3xl font-black text-primary">{formatCents(selected.priceCents)}</p>}
           </div>
         ) : (
