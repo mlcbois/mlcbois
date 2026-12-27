@@ -10,7 +10,7 @@
 
 import type { PaymentStatus } from "@/lib/orderStatus";
 
-export const GATEWAY_IDS = ["stripe", "square", "mollie", "paypal", "nexi"] as const;
+export const GATEWAY_IDS = ["stripe", "square", "mollie", "paypal", "nexi", "tagada"] as const;
 export type GatewayId = (typeof GATEWAY_IDS)[number];
 
 export function isGatewayId(value: unknown): value is GatewayId {

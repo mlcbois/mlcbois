@@ -17,6 +17,7 @@ import { mollieGateway } from "./mollie";
 import { squareGateway } from "./square";
 import { paypalGateway } from "./paypal";
 import { nexiGateway } from "./nexi";
+import { tagadaGateway } from "./tagada";
 import { GATEWAY_IDS, isGatewayId, type GatewayId, type PaymentGateway } from "./types";
 
 export type {
@@ -37,6 +38,7 @@ const GATEWAYS: Record<GatewayId, PaymentGateway> = {
   mollie: mollieGateway,
   paypal: paypalGateway,
   nexi: nexiGateway,
+  tagada: tagadaGateway,
 };
 
 export function getGateway(id: GatewayId): PaymentGateway {
