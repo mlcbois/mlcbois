@@ -20,13 +20,42 @@ function formatDate(iso: string, locale: string): string {
 }
 
 /** Métadonnées communes à toutes les pages légales, hreflang et Open Graph compris. */
+/**
+ * Titres d'onglet porteurs de mots-clés pour les pages d'information : le
+ * titre affiché sur la page (« Livraison ») ne dit pas à un moteur de quoi il
+ * s'agit. Une page absente garde « Titre de la page | MLC Bois ». Moins de
+ * 60 caractères, au-delà Google tronque.
+ */
+const SEO_TITLES: Partial<Record<LegalSlug, Record<Locale, string>>> = {
+  livraison: {
+    fr: "Livraison de bois de chauffage à domicile | MLC Bois",
+    en: "Firewood delivery to your door | MLC Bois",
+  },
+  faq: {
+    fr: "FAQ bois de chauffage : stère, humidité, stockage | MLC Bois",
+    en: "Firewood FAQ: stères, moisture, storage | MLC Bois",
+  },
+  "a-propos": {
+    fr: "À propos de MLC Bois, bois de chauffage séché en séchoir",
+    en: "About MLC Bois, kiln-dried firewood",
+  },
+  contact: {
+    fr: "Contact et conseil en bois de chauffage | MLC Bois",
+    en: "Contact and firewood advice | MLC Bois",
+  },
+  retours: {
+    fr: "Retours et réclamations bois de chauffage | MLC Bois",
+    en: "Firewood returns and complaints | MLC Bois",
+  },
+};
+
 export async function buildLegalMetadata(slug: LegalSlug, locale: string): Promise<Metadata> {
   const page = await findLegalPage(slug, locale);
   if (!page) return {};
 
   const href = `/${slug}`;
   const loc = locale as Locale;
-  const title = `${page.title} | MLC Bois`;
+  const title = SEO_TITLES[slug]?.[loc] ?? `${page.title} | MLC Bois`;
   // La description est du texte nu : les marques de formatage n'ont rien à
   // faire dans un extrait de résultat de recherche. Sans `truncateForMeta`,
   // une page longue coupait en plein mot pile à 155 caractères — l'anglais

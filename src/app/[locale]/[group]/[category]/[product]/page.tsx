@@ -18,7 +18,7 @@ import { productLongText, productShortText } from "@/lib/productText";
 import { formatRating } from "@/lib/formatRating";
 import { alternatesFor, openGraphFor } from "@/lib/hreflang";
 import { truncateForMeta } from "@/lib/metaDescription";
-import { productDisplayTitle } from "@/lib/productTitle";
+import { productMetaTitleName } from "@/lib/productTitle";
 import type { Locale } from "@/i18n/routing";
 
 type ProductPageParams = Promise<{
@@ -71,7 +71,7 @@ export async function generateMetadata({ params }: { params: ProductPageParams }
   if (!data) return {};
 
   const t = await getTranslations({ locale, namespace: "product" });
-  const title = t("metaTitle", { name: productDisplayTitle(data.product.brand, data.product.name) });
+  const title = t("metaTitle", { name: productMetaTitleName(data.product.brand, data.product.name) });
   const description = truncateForMeta(data.product.bullets.join(" · "));
   const href = `/${group}/${category}/${product}`;
 

@@ -85,9 +85,12 @@ export default async function FaqPage({ params }: { params: PageParams }) {
                 className="group rounded-sm border border-border bg-white open:border-primary/40"
               >
                 <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 text-sm font-bold text-foreground marker:content-[''] hover:text-primary">
-                  <span>
+                  {/* Vrai intertitre : les moteurs de réponse et les assistants
+                      repèrent une question par son niveau de titre. Le titre
+                      est permis dans <summary>, l'accordéon reste natif. */}
+                  <h2 className="text-sm font-bold">
                     <RichText text={section.heading} />
-                  </span>
+                  </h2>
                   <span
                     aria-hidden
                     className="text-lg leading-none text-primary transition-transform group-open:rotate-45"

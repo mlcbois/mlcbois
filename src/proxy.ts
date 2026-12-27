@@ -173,7 +173,14 @@ export default function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const response = routageMultilingue(request);
+  let response = routageMultilingue(request);
+  // next-intl redirige en 307 (temporaire), notamment les anciennes adresses
+  // anglaises en français (/en/livraison) vers leur traduction (/en/delivery).
+  // Ces redirections sont définitives : en 308, Google transfère le
+  // référencement de l'ancienne adresse à la nouvelle au lieu de garder les deux.
+  if (response.status === 307 && response.headers.has("location")) {
+    response = new NextResponse(null, { status: 308, headers: response.headers });
+  }
   poserAttributionSiAbsente(request, response);
   return response;
 }

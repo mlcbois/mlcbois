@@ -2,6 +2,7 @@
 
 import { useLocale } from "next-intl";
 import { useTransition } from "react";
+import { useParams } from "next/navigation";
 import { Globe } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { LOCALE_LABELS, routing, type Locale } from "@/i18n/routing";
@@ -17,13 +18,21 @@ export function LanguageSwitcher({ className, tone = "dark" }: LanguageSwitcherP
   const locale = useLocale() as Locale;
   const router = useRouter();
   // Chemin sans préfixe de langue : on reste donc exactement sur la même page
+  // Sous sa forme interne : « /bois-de-chauffage/vrac/[product] » sur une fiche
+  // produit, d'où les paramètres de la page, qui remplissent le modèle dans la
+  // langue choisie (/en/firewood/loose/hetre-en-vrac).
   const pathname = usePathname();
+  const params = useParams<Record<string, string | string[]>>();
   const [pending, startTransition] = useTransition();
 
   function switchTo(next: Locale) {
     if (next === locale) return;
+    const { locale: _current, ...pathParams } = params;
+    void _current;
     startTransition(() => {
-      router.replace(pathname, { locale: next });
+      router.replace(pathname.includes("[") ? { pathname, params: pathParams } : pathname, {
+        locale: next,
+      });
     });
   }
 

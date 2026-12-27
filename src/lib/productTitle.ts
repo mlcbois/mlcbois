@@ -16,6 +16,16 @@ function fold(value: string): string {
     .trim();
 }
 
+/**
+ * Nom du produit pour le titre d'onglet, déjà suivi de « | MLC Bois » : les
+ * produits de la marque maison n'y répètent donc pas « MLC Bois » en tête
+ * (« Bois de chauffage 25 cm… | MLC Bois » et non « MLC Bois Bois de
+ * chauffage… | MLC Bois »). Les autres marques restent nommées.
+ */
+export function productMetaTitleName(brand: string, name: string): string {
+  return fold(brand) === "mlc bois" ? name.trim() : productDisplayTitle(brand, name);
+}
+
 /** « Marque Nom », ou le nom seul quand il contient déjà la marque. */
 export function productDisplayTitle(brand: string, name: string): string {
   const cleanBrand = brand.trim();

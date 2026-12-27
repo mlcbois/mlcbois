@@ -1,14 +1,16 @@
 import type { MetadataRoute } from "next";
 import { getCategoryPages } from "@/server/store";
 import { listPublishedArticles } from "@/server/blog";
-import { routing } from "@/i18n/routing";
+import { routing, type Locale } from "@/i18n/routing";
+import { localizedUrl } from "@/lib/hreflang";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mlc-bois.com";
-
-/** Le français vit à la racine, l'anglais sous /en — voir src/i18n/routing.ts. */
+/**
+ * Le français vit à la racine, l'anglais sous /en avec des adresses traduites
+ * (/en/delivery, /en/firewood/loose…) : la même fonction que les balises
+ * hreflang des pages, pour que le sitemap et les pages déclarent les mêmes URL.
+ */
 function urlFor(path: string, locale: string): string {
-  const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
-  return `${SITE_URL}${prefix}${path === "/" ? "" : path}` || SITE_URL;
+  return localizedUrl(path, locale as Locale);
 }
 
 /** Chaque URL déclare ses équivalents dans l'autre langue (hreflang). */

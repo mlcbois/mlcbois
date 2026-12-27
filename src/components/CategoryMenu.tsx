@@ -38,6 +38,9 @@ export function CategoryMenu() {
         type="button"
         aria-haspopup="true"
         aria-expanded={open}
+        // Sous 640 px, seul le pictogramme est visible : sans ce libellé, un
+        // lecteur d'écran annonçait un bouton sans nom.
+        aria-label={t("categories")}
         onClick={() => setOpen((current) => !current)}
         className="flex items-center gap-2 rounded-sm bg-muted px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-border"
       >

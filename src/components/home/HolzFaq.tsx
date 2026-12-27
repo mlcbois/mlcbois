@@ -47,7 +47,10 @@ export async function HolzFaq() {
             {eintraege.map((eintrag) => (
               <details key={eintrag.frage} className="group">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-5 font-heading text-base font-bold transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-lg">
-                  {eintrag.frage}
+                  {/* Intertitre de niveau 3, sous le H2 de la section : une
+                      question balisée comme titre est repérée par les moteurs
+                      de réponse. Le titre est permis dans <summary>. */}
+                  <h3 className="font-heading text-base font-bold sm:text-lg">{eintrag.frage}</h3>
                   <Plus
                     aria-hidden="true"
                     className="mt-0.5 h-5 w-5 shrink-0 text-primary transition-transform duration-200 group-open:rotate-45"

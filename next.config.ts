@@ -20,6 +20,15 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const buildCpus = Number(process.env.NEXT_BUILD_CPUS) || 4;
 
 const nextConfig: NextConfig = {
+  // Métadonnées (titre, description, canonical, hreflang, Open Graph) toujours
+  // écrites dans le <head>, jamais diffusées en fin de <body>. Next ne le fait
+  // d'office que pour une liste de robots connus (Googlebot, Bingbot…) ; les
+  // robots des assistants d'IA, les outils d'audit comme Lighthouse et
+  // beaucoup d'aperçus de liens n'y figurent pas et lisaient une page sans
+  // description. Le coût — attendre generateMetadata avant le premier octet —
+  // est négligeable ici : les pages sont servies depuis le cache.
+  htmlLimitedBots: /.*/,
+
   experimental: {
     cpus: buildCpus,
     // Un réveil de Neon (mise en veille après inactivité) peut dépasser le délai

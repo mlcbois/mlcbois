@@ -111,7 +111,7 @@ export default async function Home({ params }: { params: HomeParams }) {
             eyebrow={t("bestsellerEyebrow")}
             heading={t("bestseller")}
             ctaLabel={t("bestsellerCta")}
-            ctaHref="/brennholz"
+            ctaHref="/bois-de-chauffage"
             products={bestseller(categories, 8)}
           />
         </div>

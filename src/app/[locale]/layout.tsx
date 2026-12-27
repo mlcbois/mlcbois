@@ -1,15 +1,17 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { PaymentMethodsBar } from "@/components/PaymentMethodsBar";
-import { ExitIntentPopup } from "@/components/ExitIntentPopup";
 import { SmartsuppChat } from "@/components/SmartsuppChat";
-import { CookieConsentBanner } from "@/components/CookieConsentBanner";
+import { DeferredWidgets } from "@/components/DeferredWidgets";
 import { CodeSnippets } from "@/components/CodeSnippets";
+
+// Espaces de traduction réservés aux layouts compte/ et commande/.
+const CLIENT_ONLY_ON_DEMAND = new Set(["account", "checkout"]);
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -30,6 +32,13 @@ export default async function LocaleLayout({
   // Permet le rendu statique des pages qui utilisent les traductions
   setRequestLocale(locale);
 
+  // Les traductions du compte et du tunnel de commande pèsent 40 % du
+  // fichier : elles ne partent qu'avec les pages qui en ont besoin
+  // (layouts compte/ et commande/), pas avec chaque page de la boutique.
+  const messages = Object.fromEntries(
+    Object.entries(await getMessages()).filter(([namespace]) => !CLIENT_ONLY_ON_DEMAND.has(namespace)),
+  );
+
   // Le panier vit dans localStorage : le fournisseur enveloppe toute la
   // boutique pour que le Header et les fiches produit y accèdent. Les pages
   // restent des composants serveur, seul le contexte est côté client.
@@ -38,7 +47,7 @@ export default async function LocaleLayout({
   // moyens de paiement lui sont passés déjà rendus : la lecture en base reste
   // côté serveur, le tiroir n'embarque aucune requête.
   return (
-    <NextIntlClientProvider>
+    <NextIntlClientProvider messages={messages}>
       {/* Fragments posés depuis « Scripts & balises ». Placés ici, ils ne
           touchent que la boutique : /admin ne traverse pas ce layout. */}
       <CodeSnippets placement="head" />
@@ -46,15 +55,14 @@ export default async function LocaleLayout({
       <CartProvider>
         {children}
         <CartDrawer paymentSlot={<PaymentMethodsBar variant="inline" />} />
-        {/* Popup de sortie : lit l'historique de consultation de la session,
-            posé une seule fois pour toute la boutique. */}
-        <ExitIntentPopup />
+        {/* Popup de sortie et bandeau de consentement, chargés après
+            l'hydratation (voir DeferredWidgets). Le bandeau recueille le
+            consentement avant tout chargement automatique du chat — voir
+            SmartsuppLauncher pour la raison. */}
+        <DeferredWidgets />
         {/* Chat Smartsupp en bas à droite. Il ne s'affiche que si sa clé
             d'environnement est renseignée. */}
         <SmartsuppChat />
-        {/* Recueille le consentement avant tout chargement automatique du
-            chat — voir SmartsuppLauncher pour la raison. */}
-        <CookieConsentBanner />
         <CodeSnippets placement="bodyEnd" />
       </CartProvider>
     </NextIntlClientProvider>

@@ -67,7 +67,7 @@
    lisibilité marchande, le bois vient par blocs. */
 :root {
   --rinde: #000000; /* écorce sombre : bandeaux, hero, pied de page */
-  --glut: #ff5c00; /* braise : appels à l'action, prix */
+  --glut: #c24100; /* braise : appels à l'action, prix (même orange que --primary) */
   --splint: #f6f2ec; /* aubier : surfaces claires */
   --forst: #3e5c46; /* mousse : signaux qualité, séchage, écologie */
 
@@ -77,14 +77,11 @@
   --card-foreground: #000000;
   --popover: #ffffff;
   --popover-foreground: #000000;
-  /*
-   * Orange unique de la marque. Remplace l'ancienne braise plus sourde
-   * (#be4a16, ~5:1 sur blanc) : à #ff5c00 le contraste avec du blanc tombe à
-   * ~3,1:1, sous le seuil AA (4,5:1) pour du texte de taille normale. Les
-   * boutons restent lisibles (gros, gras, sur fond opaque) mais un texte fin
-   * en primary-foreground sur un petit bouton mériterait un second avis.
-   */
-  --primary: #ff5c00;
+  /* Orange de la marque, assombri de #ff5c00 à #c24100 pour l'accessibilité :
+     5,2:1 sur blanc et 4,65:1 sur le fond beige, pour le texte comme pour le
+     blanc posé sur les boutons (seuil WCAG AA : 4,5:1). #ff5c00 plafonnait à
+     3,1:1 sur blanc et 2,8:1 sur beige. */
+  --primary: #c24100;
   --primary-foreground: #ffffff;
   --secondary: #000000;
   --secondary-foreground: #f7f2ea;
@@ -95,14 +92,15 @@
   --accent: #e9b44c;
   --accent-foreground: #241a15;
   --destructive: #b3261e;
-  --sale: #ff5c00;
+  --sale: #c24100;
   --sale-foreground: #ffffff;
-  --badge: #ff5c00;
+  --badge: #c24100;
   --badge-foreground: #ffffff;
   --footer: #000000;
   --footer-foreground: #f7f2ea;
   --border: #e8dfd4;
   --input: #e8dfd4;
+  /* Anneau de focus : l'orange vif suffit (3:1 exigé pour un élément non textuel). */
   --ring: #ff5c00;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -193,7 +191,8 @@
     font-size: 0.72em;
     font-weight: 400;
     letter-spacing: 0.04em;
-    opacity: 0.7;
+    /* Plus d'opacité réduite : posée sur un chiffre orange, elle faisait
+       tomber le contraste de l'unité à 2,3:1. La taille suffit à la distinguer. */
   }
 
   /* Surtitre de section : petite capitale très espacée. Même repère de
