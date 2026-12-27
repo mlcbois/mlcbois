@@ -120,9 +120,11 @@ Ces réglages se font dans l'interface Merchant Center, pas dans le code.
 ## 6. Ce qui reste à la charge du commerçant
 
 - **Photos réelles** de chaque produit, sans texte incrusté ni logo ajouté. Les visuels
-  actuels du bois sont générés par IA ; le texte « MLC BOIS 25cm » / panneau de palette en a
-  été effacé le 27/12/2026 (Cloudinary `e_gen_remove`, fichiers `*-sans-texte`), mais ce
-  restent des images IA. La palette RUF est un visuel IA avec une étiquette inventée : à
+  actuels du bois sont générés par IA. Pour le vrac, le texte « MLC BOIS 25cm » en a été
+  effacé le 27/12/2026 (Cloudinary `e_gen_remove`, fichiers `*-vrac-sans-texte`). Pour les
+  palettes, le gérant a choisi de garder le panneau « BOIS DE CHAUFFAGE … MLC BOIS » : Google
+  peut refuser ces images (texte incrusté). Des versions sans panneau existent déjà dans
+  Cloudinary (`mlc-bois/products/palette-25cm-sans-texte`, `-30cm-`, `-33cm-`). La palette RUF est un visuel IA avec une étiquette inventée : à
   remplacer par une vraie photo. Certains visuels de granulés viennent du compte Cloudinary
   d'une autre boutique.
 - **Preuves des affirmations** encore affichées : humidité inférieure à 18 %, relevé joint à
