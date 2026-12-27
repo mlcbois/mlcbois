@@ -9,7 +9,7 @@ import { deliveryWindow, formatDeliveryDate } from "@/lib/deliveryEstimate";
 const subscribe = () => () => {};
 
 /**
- * Encadré vert : livraison standard (3 à 5 jours ouvrés) puis express (48 h),
+ * Encadré vert : livraison standard (3 à 5 jours ouvrés) puis express (24 à 48 h),
  * chacune avec sa fourchette de dates.
  *
  * Les délais viennent des modes de livraison du panier, la même source que la

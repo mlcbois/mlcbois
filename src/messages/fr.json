@@ -121,7 +121,7 @@
     "addToCart": "Ajouter au panier",
     "fastDelivery": "Livraison standard : gratuite (3-5 jours ouvrables)",
     "deliveryEstimateStandard": "Livraison standard en {min} à {max} jours ouvrés,",
-    "deliveryEstimateExpress": "Livraison express en 48 h,",
+    "deliveryEstimateExpress": "Livraison express en 24 à 48 h,",
     "deliveryEstimateText": "prévue entre <b>{from}</b> et <b>{to}</b>.",
     "deliveryEstimateCall": "Nous vous contactons la veille par téléphone.",
     "expressDelivery": "Livraison express : 60 € (24-48 h)",
