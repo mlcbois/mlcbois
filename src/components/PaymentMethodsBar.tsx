@@ -43,13 +43,14 @@ function feeLabelFor(feeLabel: string, freeLabel: string): string {
 }
 
 /**
- * Liste figée du pied de page. Elle ne doit annoncer que des moyens réellement
- * proposés à la caisse : afficher une carte ou PayPal qui n'y figurent pas
- * serait une pratique commerciale trompeuse. Seul le virement est ouvert ; à
- * compléter ici le jour où un autre moyen est activé dans /admin/payments.
+ * Liste figée du pied de page, indépendante du back-office : virement et carte
+ * bancaire (logo Mastercard). La carte est affichée à la demande du gérant, qui
+ * active le paiement par carte dans /admin/payments : tant qu'il n'y est pas
+ * activé, la caisse ne la propose pas, et ce logo annonce un moyen absent.
  */
 const VITRINE = [
   { key: "banque", libelle: "vitrine.virement", icon: "landmark" },
+  { key: "mastercard", libelle: "vitrine.carte", icon: "credit-card" },
 ] as const;
 
 interface PaymentMethodsBarProps {
