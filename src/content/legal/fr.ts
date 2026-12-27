@@ -574,10 +574,6 @@ export const frLegalPages: LegalPageMap = {
         body: "Nous livrons nous-mêmes partout en France et dans certaines villes de Belgique. Pas d'avis de passage, pas de palette qui attend trois jours dans un dépôt de transporteur : c'est notre équipe qui charge, livre et décharge.\n\nNous appelons la veille et annonçons un créneau de deux heures.",
       },
       {
-        heading: "Origine du bois",
-        body: "Notre bois provient de forêts françaises gérées durablement et certifiées PEFC. L'approvisionnement local limite le transport, qui pèse lourd dans le bilan d'un produit vendu au volume.",
-      },
-      {
         heading: "Nous joindre",
         body: `Du lundi au vendredi de 8h à 17h et le samedi de 9h à 13h, au ${COMPANY.phone}. La personne qui décroche connaît le produit : dans ce métier, une commande sur deux se conclut par un appel.`,
       },

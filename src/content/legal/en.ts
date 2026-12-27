@@ -532,10 +532,6 @@ export const enLegalPages: LegalPageMap = {
         body: "We deliver ourselves throughout France and to selected towns in Belgium. No delivery notification card, no pallet sitting three days in a carrier's depot: our own team loads, delivers and unloads.\n\nWe call the day before and give a two-hour window.",
       },
       {
-        heading: "Where the wood comes from",
-        body: "Our wood comes from sustainably managed, PEFC-certified French forests. Local sourcing limits transport, which weighs heavily in the footprint of a product sold by volume.",
-      },
-      {
         heading: "Reaching us",
         body: `Monday to Friday from 8am to 5pm and Saturday from 9am to 1pm, on ${COMPANY.phone}. Whoever picks up knows the product: in this trade, one order in two is closed on the phone.`,
       },
