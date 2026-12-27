@@ -36,11 +36,11 @@
     "eyebrow": "Séché en séchoir · humidité sur brut inférieure à 18 %",
     "titel": "Bois de chauffage et granulés",
     "titelAkzent": "qui brûlent dès qu'ils arrivent.",
-    "beschreibung": "Hêtre, chêne, bouleau et frêne issus de forêts françaises. 72 heures en séchoir, puis directement chez vous. Vous ne le stockez pas deux étés : vous chauffez le soir même.",
+    "beschreibung": "Hêtre et chêne issus de forêts françaises. 72 heures en séchoir, puis directement chez vous. Vous ne le stockez pas deux étés : vous chauffez le soir même.",
     "bildAlt": "Bûches de hêtre fendues, rangées dans le séchoir",
     "belege": {
       "feuchte": "Humidité sur brut après séchage, mesurée sur chaque lot",
-      "lieferung": "Délai à Paris et en petite couronne, 3 à 5 jours ouvrés dans le reste de la France",
+      "lieferung": "Délai de la livraison standard, partout en France : 3 à 5 jours ouvrés",
       "heizwert": "Pouvoir calorifique du hêtre par stère"
     },
     "ctaCatalogue": "Voir nos bois"
@@ -51,14 +51,14 @@
   },
   "home": {
     "metaTitle": "MLC Bois | Bois de chauffage séché en séchoir, livré sous 3 à 5 jours",
-    "metaDescription": "Hêtre, chêne, bouleau et frêne en 25, 33 et 50 cm, humidité sous 18 % mesurée à chaque livraison. Livraison en France et Belgique.",
+    "metaDescription": "Hêtre et chêne en 25, 33 et 50 cm, humidité sous 18 % mesurée à chaque livraison. Livraison en France et Belgique.",
     "bestsellerEyebrow": "Les plus commandés",
     "bestseller": "Ce qui part cette semaine",
     "bestsellerCta": "Tout le catalogue"
   },
   "trust": {
     "feuchte": "Chaque lot mesuré avant le départ",
-    "lieferung": "Partout en France et Belgique, sous 3 jours à Paris et en petite couronne",
+    "lieferung": "Partout en France et dans certaines villes de Belgique, sous 3 à 5 jours ouvrés",
     "laengen": "Trois longueurs de bûche, fendues et prêtes à brûler"
   },
   "group": {
@@ -650,7 +650,7 @@
   "holzarten": {
     "eyebrow": "Pouvoirs calorifiques",
     "titel": "Quel bois pour quel appareil",
-    "einleitung": "Les valeurs correspondent à un bois à 20 % d'humidité sur brut, en kilowattheures par stère. L'épicéa figure dans le tableau bien que nous ne le vendions qu'en petit bois d'allumage : sa place est au démarrage du feu, pas dans la charge de fond.",
+    "einleitung": "Les valeurs correspondent à un bois à 20 % d'humidité sur brut, en kilowattheures par stère. Nous vendons du hêtre et du chêne : les autres essences figurent dans le tableau à titre de comparaison.",
     "spalten": {
       "holz": "Type de bois",
       "heizwert": "Pouvoir calorifique",
@@ -704,7 +704,7 @@
     "zonen": {
       "a": {
         "name": "Zone A",
-        "gebiet": "Paris et petite couronne (75, 92, 93, 94)"
+        "gebiet": "Paris et petite couronne (75, 92, 93, 94), sous 3 à 5 jours ouvrés"
       },
       "b": {
         "name": "Zone B",

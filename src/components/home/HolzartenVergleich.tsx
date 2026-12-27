@@ -12,17 +12,23 @@ import { cn } from "@/lib/utils";
  */
 const VRAC = "/bois-de-chauffage/vrac";
 
-// Le catalogue est rangé par conditionnement : les feuillus renvoient tous
-// vers le bois en vrac, où chaque essence est nommée dans le titre du produit.
-// L'épicéa ne se vend qu'en petit bois d'allumage, rangé avec le bois compressé.
-const essenzen = [
-  { key: "hainbuche", kwh: 2200, dichte: 640, glut: 5, href: VRAC },
+// Seuls le hêtre et le chêne sont vendus : eux seuls renvoient vers le rayon
+// vrac. Les autres essences restent dans le tableau à titre de comparaison,
+// sans lien, pour ne pas laisser croire qu'elles sont au catalogue.
+const essenzen: ReadonlyArray<{
+  key: string;
+  kwh: number;
+  dichte: number;
+  glut: number;
+  href: string | null;
+}> = [
+  { key: "hainbuche", kwh: 2200, dichte: 640, glut: 5, href: null },
   { key: "buche", kwh: 2100, dichte: 558, glut: 4, href: VRAC },
   { key: "eiche", kwh: 2100, dichte: 570, glut: 5, href: VRAC },
-  { key: "esche", kwh: 2100, dichte: 570, glut: 4, href: VRAC },
-  { key: "birke", kwh: 1900, dichte: 505, glut: 3, href: VRAC },
-  { key: "fichte", kwh: 1500, dichte: 379, glut: 1, href: "/bois-de-chauffage/bois-compresse" },
-] as const;
+  { key: "esche", kwh: 2100, dichte: 570, glut: 4, href: null },
+  { key: "birke", kwh: 1900, dichte: 505, glut: 3, href: null },
+  { key: "fichte", kwh: 1500, dichte: 379, glut: 1, href: null },
+];
 
 const MAX_KWH = 2200;
 
@@ -67,9 +73,13 @@ export async function HolzartenVergleich() {
               {essenzen.map((holz) => (
                 <tr key={holz.key} className="border-t border-border even:bg-muted/50">
                   <th scope="row" className="px-4 py-3 font-heading text-base font-bold">
-                    <Link href={holz.href} className="hover:text-primary hover:underline">
-                      {t(`namen.${holz.key}`)}
-                    </Link>
+                    {holz.href ? (
+                      <Link href={holz.href} className="hover:text-primary hover:underline">
+                        {t(`namen.${holz.key}`)}
+                      </Link>
+                    ) : (
+                      t(`namen.${holz.key}`)
+                    )}
                   </th>
                   <td className="px-4 py-3">
                     <span className="flex items-center gap-3">
@@ -102,12 +112,9 @@ export async function HolzartenVergleich() {
         </div>
 
         <div className="grid gap-3 md:hidden">
-          {essenzen.map((holz) => (
-            <Link
-              key={holz.key}
-              href={holz.href}
-              className="rounded-lg border border-border p-4 transition-colors hover:border-primary/40"
-            >
+          {essenzen.map((holz) => {
+            const inhalt = (
+              <>
               <div className="flex items-baseline justify-between gap-3">
                 <h3 className="font-heading text-base font-bold">{t(`namen.${holz.key}`)}</h3>
                 <span className="messwert text-sm font-bold text-primary">
@@ -122,8 +129,22 @@ export async function HolzartenVergleich() {
                 />
               </span>
               <p className="mt-2 text-xs text-muted-foreground">{t(`eignung.${holz.key}`)}</p>
-            </Link>
-          ))}
+              </>
+            );
+            return holz.href ? (
+              <Link
+                key={holz.key}
+                href={holz.href}
+                className="rounded-lg border border-border p-4 transition-colors hover:border-primary/40"
+              >
+                {inhalt}
+              </Link>
+            ) : (
+              <div key={holz.key} className="rounded-lg border border-border p-4">
+                {inhalt}
+              </div>
+            );
+          })}
         </div>
 
         <p className="mt-6 text-xs text-muted-foreground">{t("fussnote")}</p>

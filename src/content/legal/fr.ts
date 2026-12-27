@@ -361,7 +361,7 @@ export const frLegalPages: LegalPageMap = {
         heading: "Zone de livraison",
         body: "Nous livrons nous-mêmes partout en France métropolitaine et dans certaines villes de Belgique. Pour une adresse en Belgique, nous vous confirmons la desserte et le délai avant toute préparation ; si votre ville n'est pas desservie, la commande vous est intégralement remboursée.\n\nTrois zones structurent nos tournées en France :",
         list: [
-          "Zone A — Paris et petite couronne (75, 92, 93, 94) : livraison sous 3 jours",
+          "Zone A — Paris et petite couronne (75, 92, 93, 94) : livraison sous 3 à 5 jours ouvrés",
           "Zone B — grande couronne, Oise et Eure-et-Loir (77, 78, 91, 95, 60, 28) : livraison sous 3 à 5 jours ouvrés",
           "Zone C — reste de la France : livraison sous 3 à 5 jours ouvrés",
         ],
@@ -559,7 +559,7 @@ export const frLegalPages: LegalPageMap = {
     sections: [
       {
         heading: "Ce que nous vendons",
-        body: "Du bois de chauffage prêt à brûler, séché en séchoir, livré par nos soins. Hêtre, chêne, bouleau et frêne issus de forêts françaises, en bûches de 25, 33 et 50 cm, complétés par des [bûches densifiées](/bois-de-chauffage/bois-compresse), des [granulés de bois](/bois-de-chauffage/granules) et du petit bois d'allumage.\n\nPour chaque marque de granulés, la fiche produit indique la certification DINplus ou ENplus que nous avons vérifiée au registre officiel, avec le lien vers ce registre. Une marque dont la certification n'a pas pu être vérifiée n'en affiche aucune.",
+        body: "Du bois de chauffage prêt à brûler, séché en séchoir, livré par nos soins. Hêtre et chêne issus de forêts françaises, en bûches de 25, 33 et 50 cm, complétés par des [bûches densifiées](/bois-de-chauffage/bois-compresse) et des [granulés de bois](/bois-de-chauffage/granules).\n\nPour chaque marque de granulés, la fiche produit indique la certification DINplus ou ENplus que nous avons vérifiée au registre officiel, avec le lien vers ce registre. Une marque dont la certification n'a pas pu être vérifiée n'en affiche aucune.",
       },
       {
         heading: "Pourquoi le séchage en séchoir",

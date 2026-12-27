@@ -319,7 +319,7 @@ export const enLegalPages: LegalPageMap = {
         heading: "Delivery area",
         body: "We deliver ourselves anywhere in metropolitan France and to selected towns in Belgium. For an address in Belgium we confirm coverage and lead time before any preparation; if your town is not served, the order is refunded in full.\n\nOur rounds within France are organised in three zones:",
         list: [
-          "Zone A — Paris and inner suburbs (75, 92, 93, 94): delivery within 3 days",
+          "Zone A — Paris and inner suburbs (75, 92, 93, 94): delivery within 3 to 5 working days",
           "Zone B — outer Île-de-France, Oise and Eure-et-Loir (77, 78, 91, 95, 60, 28): delivery within 3 to 5 working days",
           "Zone C — rest of France: delivery within 3 to 5 working days",
         ],
@@ -517,7 +517,7 @@ export const enLegalPages: LegalPageMap = {
     sections: [
       {
         heading: "What we sell",
-        body: "Firewood that is ready to burn, kiln-dried, delivered by us. Beech, oak, birch and ash from French forests, in 25, 33 and 50 cm logs, alongside [wood briquettes](/bois-de-chauffage/bois-compresse), [wood pellets](/bois-de-chauffage/granules) and kindling.\n\nFor each pellet brand, the product page shows the DINplus or ENplus certification we have checked in the official register, with a link to that register. A brand whose certification could not be checked shows none.",
+        body: "Firewood that is ready to burn, kiln-dried, delivered by us. Beech and oak from French forests, in 25, 33 and 50 cm logs, alongside [wood briquettes](/bois-de-chauffage/bois-compresse) and [wood pellets](/bois-de-chauffage/granules).\n\nFor each pellet brand, the product page shows the DINplus or ENplus certification we have checked in the official register, with a link to that register. A brand whose certification could not be checked shows none.",
       },
       {
         heading: "Why kiln drying",

@@ -62,8 +62,10 @@ Le JSON-LD passe alors en `ProductGroup` (`productGroupID`, `variesBy`, `hasVari
   German Pellets… »).
 - **Marque** : celle du fabricant. Les bûches Pini & Kay sont sous la marque « Pini & Kay »
   (corrigé en base le 27/12/2026). « MLC Bois » est réservé au bois préparé par la boutique.
-  À vérifier : les « bûches compressées de résineux » sont encore sous « MLC Bois », alors que
-  leur image porte le nom d'un fichier « ruf ».
+  Les « bûches compressées de résineux » sont des briquettes RUF : marque « RUF » depuis le
+  27/12/2026 (leur image actuelle est encore un visuel IA à étiquette inventée, voir § 6).
+- **SKU** : en français (`HETRE-VRAC`, `PAL-25-2ST`, `COMPRESSE-RESINEUX-RUF-960`…), sans les
+  restes du catalogue allemand (`BUCHE-LOSE`, `RM` pour Raummeter), renommés le 27/12/2026.
 - **Multipack** : une palette de sacs d'une marque tierce est un lot composé par la boutique.
   `multipack` est lu dans le nom (« palette de 66 sacs » → `66`), jamais pour la marque MLC Bois.
 - **GTIN** : aucun aujourd'hui, donc `identifier_exists=no`. Pour les granulés, saisir dans la
@@ -118,8 +120,11 @@ Ces réglages se font dans l'interface Merchant Center, pas dans le code.
 ## 6. Ce qui reste à la charge du commerçant
 
 - **Photos réelles** de chaque produit, sans texte incrusté ni logo ajouté. Les visuels
-  actuels du bois sont générés par IA et portent « MLC BOIS 25cm » ; certains visuels de
-  granulés viennent du compte Cloudinary d'une autre boutique.
+  actuels du bois sont générés par IA ; le texte « MLC BOIS 25cm » / panneau de palette en a
+  été effacé le 27/12/2026 (Cloudinary `e_gen_remove`, fichiers `*-sans-texte`), mais ce
+  restent des images IA. La palette RUF est un visuel IA avec une étiquette inventée : à
+  remplacer par une vraie photo. Certains visuels de granulés viennent du compte Cloudinary
+  d'une autre boutique.
 - **Preuves des affirmations** encore affichées : humidité inférieure à 18 %, relevé joint à
   chaque livraison, 72 h en séchoir. Ce qui ne peut pas être prouvé doit être retiré (les
   mentions PEFC et « 100 % FR » l'ont été le 27/12/2026).
