@@ -44,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     paths.push({ path: staticPath, priority: 0.5, changeFrequency: "monthly" });
   }
 
-  // Page « univers » (/bois-de-chauffage, /equipement) : une par groupe, pas
+  // Page « univers » (/bois-de-chauffage) : une par groupe, pas
   // par catégorie — distincte des pages catégorie ci-dessous.
   const groups = [...new Set(categories.map((category) => category.group))];
   for (const group of groups) {

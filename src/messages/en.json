@@ -12,15 +12,13 @@
     "breadcrumb": "Breadcrumb",
     "shopName": "MLC Bois",
     "groupNames": {
-      "bois-de-chauffage": "Firewood",
-      "equipement": "Stoves"
+      "bois-de-chauffage": "Firewood"
     },
     "categoryNames": {
       "vrac": "Loose firewood",
       "palette": "Palletised firewood",
       "granules": "Wood pellets",
-      "bois-compresse": "Compressed logs",
-      "poele-a-bois": "Wood stoves"
+      "bois-compresse": "Compressed logs"
     },
     "from": "from"
   },
@@ -113,13 +111,12 @@
     "metaTitle": "{name} | MLC Bois",
     "onRequest": "On request",
     "originalPrice": "Original price",
-    "vatNote": "Price excludes service and delivery costs",
     "inStock": "In stock – standard delivery free (3–5 days)",
     "outOfStock": "On request – available in 2–4 weeks",
     "decreaseQuantity": "Decrease quantity by 1",
     "increaseQuantity": "Increase quantity by 1",
     "addToCart": "Add to cart",
-    "fastDelivery": "Standard delivery: free (3-5 business days)",
+    "fastDelivery": "Standard delivery: free (3-5 working days)",
     "deliveryEstimateStandard": "Standard delivery in {min} to {max} working days,",
     "deliveryEstimateExpress": "Express delivery in 24 to 48 hours,",
     "deliveryEstimateText": "expected between <b>{from}</b> and <b>{to}</b>.",
@@ -175,7 +172,7 @@
   "footer": {
     "logoAlt": "MLC Bois",
     "homeAriaLabel": "MLC Bois – home page",
-    "deliveryTitle": "Standard delivery: free (3-5 business days)",
+    "deliveryTitle": "Standard delivery: free (3-5 working days)",
     "deliveryDetail": "Express delivery: €60 (24-48 hrs)",
     "warrantyTitle": "Under 18 % moisture content",
     "warrantyDetail": "Measurement record with every delivery",
@@ -623,9 +620,8 @@
     "beschreibung": {
       "vrac": "Delivered and tipped at your door. Our best price per stère.",
       "palette": "Stacked and strapped on a pallet, set down on the ground. Nothing to stack in a hurry.",
-      "granules": "DINplus certified, for pellet stoves and boilers.",
-      "bois-compresse": "A third of the space, embers through the night.",
-      "poele-a-bois": "Log and pellet stoves, chosen for efficiency and spare-part availability."
+      "granules": "For pellet stoves and boilers. Each brand's verified certification is shown on its product page.",
+      "bois-compresse": "A third of the space, embers through the night."
     }
   },
   "feuchte": {

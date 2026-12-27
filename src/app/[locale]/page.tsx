@@ -27,9 +27,10 @@ const COMPANY_LOCALITY = COMPANY_LOCALITY_PARTS.join(" ");
 
 type HomeParams = Promise<{ locale: Locale }>;
 
-// Seuls ces deux groupes composent la boutique bois. Le filtre est explicite
-// pour que d'anciennes catégories restées en base n'apparaissent pas.
-const GRUPPEN = ["bois-de-chauffage", "equipement"];
+// Seul ce groupe compose la boutique bois (le rayon Poêles a été retiré). Le
+// filtre est explicite pour que d'anciennes catégories restées en base
+// n'apparaissent pas.
+const GRUPPEN = ["bois-de-chauffage"];
 
 /** Prix d'entrée d'une catégorie, formaté à la française. */
 function abPreis(category: CategoryPageView): string {

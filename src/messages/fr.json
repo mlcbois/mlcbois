@@ -12,15 +12,13 @@
     "breadcrumb": "Fil d'Ariane",
     "shopName": "MLC Bois",
     "groupNames": {
-      "bois-de-chauffage": "Bois de chauffage",
-      "equipement": "Poêles"
+      "bois-de-chauffage": "Bois de chauffage"
     },
     "categoryNames": {
       "vrac": "Bois de chauffage en vrac",
       "palette": "Bois de chauffage sur palette",
       "granules": "Granulés de bois",
-      "bois-compresse": "Bois compressé",
-      "poele-a-bois": "Poêle à bois"
+      "bois-compresse": "Bois compressé"
     },
     "from": "dès"
   },
@@ -36,7 +34,7 @@
   },
   "hero": {
     "eyebrow": "Séché en séchoir · humidité sur brut inférieure à 18 %",
-    "titel": "Bois de chauffage et pellets",
+    "titel": "Bois de chauffage et granulés",
     "titelAkzent": "qui brûlent dès qu'ils arrivent.",
     "beschreibung": "Hêtre, chêne, bouleau et frêne issus de forêts françaises. 72 heures en séchoir, puis directement chez vous. Vous ne le stockez pas deux étés : vous chauffez le soir même.",
     "bildAlt": "Bûches de hêtre fendues, rangées dans le séchoir",
@@ -113,13 +111,12 @@
     "metaTitle": "{name} | MLC Bois",
     "onRequest": "Sur demande",
     "originalPrice": "Prix d'origine",
-    "vatNote": "Prix hors service et frais de livraison",
     "inStock": "En stock – livraison standard offerte (3 à 5 jours)",
     "outOfStock": "Sur demande – disponible sous 2 à 4 semaines",
     "decreaseQuantity": "Diminuer la quantité de 1",
     "increaseQuantity": "Augmenter la quantité de 1",
     "addToCart": "Ajouter au panier",
-    "fastDelivery": "Livraison standard : gratuite (3-5 jours ouvrables)",
+    "fastDelivery": "Livraison standard : gratuite (3-5 jours ouvrés)",
     "deliveryEstimateStandard": "Livraison standard en {min} à {max} jours ouvrés,",
     "deliveryEstimateExpress": "Livraison express en 24 à 48 h,",
     "deliveryEstimateText": "prévue entre <b>{from}</b> et <b>{to}</b>.",
@@ -175,7 +172,7 @@
   "footer": {
     "logoAlt": "MLC Bois",
     "homeAriaLabel": "MLC Bois – page d'accueil",
-    "deliveryTitle": "Livraison standard : gratuite (3-5 jours ouvrables)",
+    "deliveryTitle": "Livraison standard : gratuite (3-5 jours ouvrés)",
     "deliveryDetail": "Livraison express : 60 € (24-48 h)",
     "warrantyTitle": "Humidité sur brut inférieure à 18 %",
     "warrantyDetail": "Relevé de mesure joint à chaque livraison",
@@ -623,9 +620,8 @@
     "beschreibung": {
       "vrac": "Livré et déversé chez vous. Notre meilleur prix au stère.",
       "palette": "Rangé et cerclé sur palette, déposé au sol. Rien à empiler dans l'urgence.",
-      "granules": "Certifiés DINplus, pour poêle et chaudière à granulés.",
-      "bois-compresse": "Un tiers de la place, des braises qui tiennent la nuit.",
-      "poele-a-bois": "Poêles à bûches et à granulés, choisis pour leur rendement et leurs pièces détachées."
+      "granules": "Pour poêle et chaudière à granulés. La certification vérifiée de chaque marque figure sur sa fiche.",
+      "bois-compresse": "Un tiers de la place, des braises qui tiennent la nuit."
     }
   },
   "feuchte": {
@@ -688,7 +684,7 @@
     "schritte": {
       "bestellung": {
         "titel": "Commande",
-        "text": "Choisissez le type de bois, la longueur de bûche ou le pellet et la quantité puis validez votre commande"
+        "text": "Choisissez le type de bois, la longueur de bûche ou les granulés et la quantité, puis validez votre commande"
       },
       "termin": {
         "titel": "Créneau",

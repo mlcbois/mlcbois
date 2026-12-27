@@ -10,8 +10,9 @@ le droit applicable, la marque et le catalogue ont changé.
 
 ## Brand
 - Name: **MLC Bois**
-- Domain: mlc-bois.fr
-- Contact: contact@mlc-bois.fr
+- Domain: **mlc-bois.com** (hébergé chez O2switch ; `www.mlc-bois.com` redirige en 301
+  vers `mlc-bois.com`). L'ancien domaine mlc-bois.fr ne résout plus.
+- Contact: contact@mlc-bois.com
 
 ## Langues
 - **Français** à la racine (`/`) — langue de référence, celle qui engage la société
@@ -32,23 +33,38 @@ le droit applicable, la marque et le catalogue ont changé.
 - Espace client, back-office, flux Google Merchant
 - Responsive
 
-### Out of Scope (pour l'instant)
-- Catalogue produit définitif : les catégories ont été retirées du code
-  (`src/data/categoryNav.ts` est volontairement vide) et seront redéfinies à partir
-  des sites de référence fournis
-- Bandeau de consentement aux cookies : inutile tant que seuls des cookies strictement
-  nécessaires sont déposés
+### Catalogue
+- Un seul groupe, **Bois de chauffage** (`/bois-de-chauffage`), avec quatre rayons
+  déclarés dans `src/data/categoryNav.ts` : vrac, palette, granulés, bois compressé.
+- Le rayon **Poêles** (`/equipement/poele-a-bois`) a été retiré faute de produits ;
+  la marche à suivre pour le rétablir est en commentaire dans `categoryNav.ts`.
+- Granulés : chaque fiche affiche, dans ses sources, la certification DINplus ou
+  ENplus vérifiée au registre officiel. Aucune certification générale n'est
+  revendiquée pour l'ensemble du rayon.
+
+### Cookies
+- Bandeau de consentement en place (`CookieConsentBanner`) : le chat Smartsupp ne
+  dépose son cookie qu'après accord explicite.
 
 ## Paramètres métier retenus
 - **TVA 10 %** — bois de chauffage à usage domestique, art. 278 bis du CGI
   (à confirmer par le comptable)
-- **Livraison France métropolitaine uniquement** (`SUPPORTED_COUNTRIES = ["FR"]`)
-- **Zones** : A Paris et petite couronne · B grande couronne, Oise, Eure-et-Loir ·
-  C reste de la France par transporteur
-- **Unité de vente** : mètre cube apparent (MAP) ; 1 MAP ≈ 0,7 stère ≈ 0,4 m³ réel
+- **Pays livrés** : France métropolitaine et certaines villes de Belgique
+  (`COUNTRY_CODES = ["BE", "FR"]` dans `src/lib/countries.ts`) ; pour la Belgique,
+  la desserte est confirmée avant préparation.
+- **Livraison par nos propres moyens** dans toutes les zones, déchargement compris :
+  A Paris et petite couronne · B grande couronne, Oise, Eure-et-Loir · C reste de la
+  France. Délais et tarifs : `SHIPPING_METHODS` dans `src/lib/cart.ts` (standard
+  offerte, 3 à 5 jours ouvrés ; express 60 €, 1 à 2 jours ouvrés).
+- **Paiement** : virement bancaire préalable (les autres moyens se activent dans
+  `/admin/payments`).
+- **Unité de prix** : le **stère** ; 1 stère ≈ 1,4 MAP en vrac ; 1 MAP ≈ 0,7 stère
+  ≈ 0,4 m³ réel.
+- **Délais en jours ouvrés** (ni samedi, ni dimanche, ni jour férié français) :
+  ne jamais écrire « jours ouvrables ».
 - **Numéro de commande** : `MLC-AAAA-NNNNNN`
 
-## À faire avant mise en ligne
-Voir [`docs/LEGAL.md`](docs/LEGAL.md) § 3 : toutes les données d'entreprise
-(RCS, TVA intracommunautaire, capital, adresse, téléphone, médiateur, assureur)
-sont des valeurs d'exemple.
+## Données d'entreprise
+Voir [`docs/LEGAL.md`](docs/LEGAL.md) § 3 pour la liste des mentions légales à tenir
+à jour (RCS, TVA intracommunautaire, capital, adresse, téléphone, médiateur,
+assureur).

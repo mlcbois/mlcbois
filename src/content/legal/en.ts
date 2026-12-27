@@ -517,7 +517,7 @@ export const enLegalPages: LegalPageMap = {
     sections: [
       {
         heading: "What we sell",
-        body: "Firewood that is ready to burn, kiln-dried, delivered by us. Beech, oak, birch and ash from French forests, in 25, 33 and 50 cm logs, alongside [wood briquettes](/bois-de-chauffage/bois-compresse), [DINplus certified pellets](/bois-de-chauffage/granules) and kindling.",
+        body: "Firewood that is ready to burn, kiln-dried, delivered by us. Beech, oak, birch and ash from French forests, in 25, 33 and 50 cm logs, alongside [wood briquettes](/bois-de-chauffage/bois-compresse), [wood pellets](/bois-de-chauffage/granules) and kindling.\n\nFor each pellet brand, the product page shows the DINplus or ENplus certification we have checked in the official register, with a link to that register. A brand whose certification could not be checked shows none.",
       },
       {
         heading: "Why kiln drying",
