@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { ShieldCheck, Truck } from "lucide-react";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { CampaignCountdown } from "@/components/CampaignCountdown";
+import { DeliveryEstimate } from "@/components/DeliveryEstimate";
 import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { formatCents } from "@/lib/cart";
 import type { Product } from "@/types/home";
@@ -109,6 +110,10 @@ export function ProductPurchaseBox({
       <p className={`text-sm font-semibold ${inStock ? "text-foreground" : "text-muted-foreground"}`}>
         {inStock ? `✓ ${t("inStock")}` : t("outOfStock")}
       </p>
+
+      {/* Fourchette de livraison : seulement quand l'article est choisi (la
+          variation sélectionnée, s'il y en a) et disponible. */}
+      {inStock && (!hasVariants || selected) && <DeliveryEstimate />}
 
       {/* Achat direct, quantité et ajout au panier : le composant refuse de
           dépasser le stock réel et désactive tout quand l'article est épuisé.
