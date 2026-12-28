@@ -11,14 +11,6 @@ import { truncateForMeta } from "@/lib/metaDescription";
 import type { Locale } from "@/i18n/routing";
 import type { LegalPage, LegalSection, LegalSlug } from "@/content/legal/types";
 
-function formatDate(iso: string, locale: string): string {
-  return new Date(iso).toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  });
-}
-
 /** Métadonnées communes à toutes les pages légales, hreflang et Open Graph compris. */
 /**
  * Titres d'onglet porteurs de mots-clés pour les pages d'information : le
@@ -125,7 +117,7 @@ function SectionBlock({ section }: { section: LegalSection }) {
 }
 
 /** Corps de page réutilisé par la boutique et par l'aperçu du back-office. */
-export function LegalPageArticle({ page, locale }: { page: LegalPage; locale: string }) {
+export function LegalPageArticle({ page }: { page: LegalPage }) {
   return (
     <article className="mx-auto max-w-3xl px-3 py-8">
       <h1 className="mb-4 text-2xl font-black text-foreground sm:text-3xl">{page.title}</h1>
@@ -149,11 +141,6 @@ export function LegalPageArticle({ page, locale }: { page: LegalPage; locale: st
         ))}
       </div>
 
-      <p className="mt-10 border-t border-border pt-4 text-xs text-muted-foreground">
-        {locale === "en"
-          ? `Last updated: ${formatDate(page.updatedAt, locale)}`
-          : `Dernière mise à jour : ${formatDate(page.updatedAt, locale)}`}
-      </p>
     </article>
   );
 }
@@ -174,7 +161,7 @@ export async function LegalPageView({ slug, locale }: { slug: LegalSlug; locale:
           </div>
         </div>
 
-        <LegalPageArticle page={page} locale={locale} />
+        <LegalPageArticle page={page} />
       </main>
       <Footer />
     </>
