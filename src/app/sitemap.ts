@@ -4,6 +4,11 @@ import { listPublishedArticles } from "@/server/blog";
 import { routing, type Locale } from "@/i18n/routing";
 import { localizedUrl } from "@/lib/hreflang";
 
+// Régénéré au plus toutes les heures, en plus du rafraîchissement immédiat
+// déclenché par le back-office (blogRevalidate) : un article, un produit ou une
+// catégorie modifiés sans passer par lui finissent quand même dans le sitemap.
+export const revalidate = 3600;
+
 /**
  * Le français vit à la racine, l'anglais sous /en avec des adresses traduites
  * (/en/delivery, /en/firewood/loose…) : la même fonction que les balises
