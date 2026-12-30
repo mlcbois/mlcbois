@@ -66,7 +66,11 @@ export async function generateMetadata({ params }: { params: PageParams }): Prom
   const article = await findPublishedArticle(slug, blogLocale(locale));
   if (!article) return {};
 
-  const title = `${article.content.title} | MLC Bois`;
+  // Pas de suffixe quand le titre nomme déjà la marque : « … MLC Bois … | MLC
+  // Bois » ferait doublon et allongerait le titre au-delà de ce qu'affiche Google.
+  const title = /mlc[\s-]bois/i.test(article.content.title)
+    ? article.content.title
+    : `${article.content.title} | MLC Bois`;
   const description = truncateForMeta(articleSummary(article));
 
   return {
